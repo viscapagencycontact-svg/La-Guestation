@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Guestation — Gastronomie Privée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A3;
+    --gold-dark: #9A7A45;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --dark3: #222222;
+    --white: #FAFAF8;
+    --cream: #F5F0E8;
+    --text-muted: #888880;
+    --text-light: #CCCCBC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR ── */
+  body { cursor: none; }
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,169,110,0.5);
+    border-radius: 50%;
+    position: fixed; z-index: 9998;
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    transition: transform 0.08s ease-out, width 0.3s, height 0.3s;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 28px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.5s, padding 0.5s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; font-weight: 300; color: var(--white); }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--text-light); text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    border: 1px solid var(--gold); color: var(--gold) !important;
+    padding: 10px 22px;
+    transition: background 0.3s, color 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--black) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; width: 100%; height: 100vh;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.1) 50%, rgba(10,10,10,0.8) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 40px;
+  }
+  .hero-eyebrow {
+    font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 9vw, 120px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 8px;
+    opacity: 0; animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold);
+    font-weight: 300;
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-style: italic; font-weight: 300;
+    color: var(--text-light);
+    margin: 24px 0 12px;
+    opacity: 0; animation: fadeUp 1s 0.7s forwards;
+  }
+  .hero-tagline {
+    font-size: 11px; letter-spacing: 0.2em;
+    color: var(--text-muted); text-transform: uppercase;
+    margin-bottom: 50px;
+    opacity: 0; animation: fadeUp 1s 0.9s forwards;
+  }
+  .hero-locations {
+    font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0; animation: fadeUp 1s 1s forwards;
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+  }
+  .hero-locations .sep { color: var(--gold); font-size: 14px; }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    opacity: 0; animation: fadeUp 1s 1.5s forwards;
+    z-index: 2;
+  }
+  .hero-scroll span {
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 120px 60px; }
+
+  .section-number {
+    font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); display: flex; align-items: center; gap: 16px;
+    margin-bottom: 20px;
+  }
+  .section-number::after {
+    content: ''; flex: 1; max-width: 60px; height: 1px;
+    background: var(--gold-dark);
+  }
+  .section-eyebrow {
+    font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--white);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-body {
+    font-size: 14px; line-height: 2;
+    color: var(--text-light);
+    max-width: 580px;
+    font-weight: 300;
+  }
+  .gold-line {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    margin: 30px 0;
+  }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    background: var(--dark2);
+    padding: 60px 60px;
+    border-top: 1px solid rgba(201,169,110,0.15);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    display: flex; align-items: center; justify-content: center;
+    gap: 80px;
+    text-align: center;
+  }
+  .intro-strip-item { display: flex; flex-direction: column; gap: 8px; }
+  .intro-strip-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .intro-strip-label {
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .intro-strip-sep {
+    width: 1px; height: 60px;
+    background: rgba(201,169,110,0.25);
+  }
+
+  /* ── ABOUT CHEF ── */
+  .chef-section {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 100px; align-items: center;
+    max-width: 1400px; margin: 0 auto;
+  }
+  .chef-images {
+    position: relative; height: 700px;
+  }
+  .chef-img-main {
+    position: absolute; top: 0; left: 0;
+    width: 78%; height: 88%;
+    object-fit: cover;
+    filter: grayscale(10%);
+  }
+  .chef-img-accent {
+    position: absolute; bottom: 0; right: 0;
+    width: 48%; height: 50%;
+    object-fit: cover;
+    border: 4px solid var(--black);
+  }
+  .chef-cordon {
+    position: absolute; top: 30px; right: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 13px;
+    color: var(--gold);
+    background: rgba(10,10,10,0.85);
+    padding: 10px 18px;
+    border-left: 2px solid var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--dark2); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    max-width: 1400px; margin: 60px auto 0;
+  }
+  .service-card {
+    background: var(--dark3);
+    padding: 50px 36px;
+    position: relative; overflow: hidden;
+    transition: background 0.4s;
+    border-top: 2px solid transparent;
+    transition: border-color 0.4s, background 0.4s;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.05) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .service-card:hover { border-color: var(--gold); background: #1e1e1e; }
+  .service-card:hover::before { opacity: 1; }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; font-weight: 300;
+    color: rgba(201,169,110,0.12);
+    line-height: 1;
+    margin-bottom: 30px;
+  }
+  .service-icon {
+    font-size: 28px; margin-bottom: 20px;
+    display: block;
+  }
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400;
+    color: var(--white); letter-spacing: 0.05em;
+    margin-bottom: 16px;
+  }
+  .service-text {
+    font-size: 12px; line-height: 1.9;
+    color: var(--text-muted); font-weight: 300;
+  }
+  .service-avail {
+    margin-top: 24px;
+    font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── EXPERIENCE ── */
+  .experience-section {
+    position: relative;
+    background: var(--black);
+  }
+  .experience-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 100px;
+    align-items: start;
+  }
+  .experience-pillars {
+    display: flex; flex-direction: column; gap: 0;
+    margin-top: 60px;
+  }
+  .pillar {
+    padding: 36px 0;
+    border-bottom: 1px solid rgba(201,169,110,0.12);
+    display: flex; align-items: flex-start; gap: 28px;
+    transition: padding-left 0.3s;
+  }
+  .pillar:hover { padding-left: 12px; }
+  .pillar:first-child { border-top: 1px solid rgba(201,169,110,0.12); }
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; color: var(--gold-dark);
+    font-weight: 300; min-width: 50px;
+  }
+  .pillar-content h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .pillar-content p {
+    font-size: 12px; color: var(--text-muted);
+    line-height: 1.8; font-weight: 300;
+  }
+  .experience-gallery {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+    margin-top: 60px;
+  }
+  .experience-gallery img {
+    width: 100%; aspect-ratio: 4/5;
+    object-fit: cover;
+    filter: grayscale(8%);
+    transition: filter 0.4s, transform 0.4s;
+  }
+  .experience-gallery img:hover { filter: grayscale(0%); transform: scale(1.02); }
+  .experience-gallery img:first-child {
+    grid-column: span 2; aspect-ratio: 16/9;
+  }
+
+  /* ── MENUS ── */
+  .menus-section {
+    background: var(--dark2);
+    text-align: center;
+  }
+  .menus-inner { max-width: 1200px; margin: 0 auto; }
+  .menus-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 70px;
+  }
+  .menu-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4;
+  }
+  .menu-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.7s ease;
+  }
+  .menu-card:hover img { transform: scale(1.07); }
+  .menu-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.2) 60%, transparent 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 36px 28px;
+  }
+  .menu-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: var(--white);
+    margin-bottom: 8px;
+  }
+  .menu-card-sub {
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── GALLERY FULL ── */
+  .gallery-section { background: var(--black); padding: 80px 0; }
+  .gallery-header { padding: 0 60px 60px; }
+  .gallery-masonry {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 200px;
+    gap: 3px;
+  }
+  .gallery-item { overflow: hidden; }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s, filter 0.5s;
+    filter: brightness(0.85);
+  }
+  .gallery-item:hover img { transform: scale(1.08); filter: brightness(1); }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item.wide { grid-column: span 2; }
+
+  /* ── CLIENTELE ── */
+  .clientele-section { max-width: 1400px; margin: 0 auto; }
+  .clientele-text { max-width: 700px; }
+  .client-tags {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-top: 40px;
+  }
+  .client-tag {
+    padding: 10px 22px;
+    border: 1px solid rgba(201,169,110,0.3);
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted);
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .client-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── BOOKING ── */
+  .booking-section {
+    position: relative; overflow: hidden;
+    background: var(--dark2);
+    text-align: center;
+    padding: 140px 60px;
+  }
+  .booking-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo26.jpg?v=1775154816');
+    background-size: cover; background-position: center;
+    opacity: 0.08;
+  }
+  .booking-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+  .booking-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 90px);
+    font-weight: 300; line-height: 1;
+    color: var(--white); margin-bottom: 30px;
+  }
+  .booking-title em { font-style: italic; color: var(--gold); }
+  .booking-sub {
+    font-size: 13px; color: var(--text-muted); line-height: 2;
+    margin-bottom: 50px; font-weight: 300;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 18px 50px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    text-decoration: none; font-weight: 600;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-block;
+    padding: 17px 50px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    text-decoration: none; font-weight: 400;
+    transition: background 0.3s, color 0.3s;
+    margin-left: 16px;
+  }
+  .btn-outline:hover { background: var(--gold); color: var(--black); }
+
+  /* ── CONTACT ── */
+  .contact-bar {
+    background: var(--dark3);
+    padding: 40px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(201,169,110,0.15);
+  }
+  .contact-info { display: flex; gap: 60px; }
+  .contact-item { display: flex; flex-direction: column; gap: 6px; }
+  .contact-label {
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .contact-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; color: var(--text-light);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 80px 60px 40px;
+    border-top: 1px solid rgba(201,169,110,0.1);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 60px;
+  }
+  .footer-brand .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300;
+    color: var(--gold); letter-spacing: 0.1em;
+    display: block; margin-bottom: 8px;
+  }
+  .footer-brand .brand-sub {
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 24px;
+  }
+  .footer-brand p {
+    font-size: 12px; color: var(--text-muted);
+    line-height: 1.8; max-width: 280px;
+  }
+  .footer-col h5 {
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a {
+    font-size: 12px; color: var(--text-muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-copy {
+    font-size: 10px; color: var(--text-muted); letter-spacing: 0.1em;
+  }
+  .footer-copy em {
+    color: var(--gold); font-style: normal;
+  }
+  .footer-locations {
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(201,169,110,0.5);
+    display: flex; gap: 16px; align-items: center;
+  }
+  .footer-locations .dot { color: var(--gold); }
+
+  /* ── PAGE NAV (internal) ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HISTORY PAGE ── */
+  .history-hero {
+    height: 70vh;
+    position: relative;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .history-hero img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.45;
+  }
+  .history-hero-content {
+    position: relative; z-index: 2;
+    padding: 80px 60px;
+  }
+  .timeline {
+    max-width: 900px; margin: 80px auto 0;
+    position: relative; padding: 0 60px;
+  }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 1px; background: rgba(201,169,110,0.2);
+  }
+  .timeline-item {
+    display: grid; grid-template-columns: 1fr 60px 1fr;
+    gap: 0; margin-bottom: 60px; align-items: start;
+  }
+  .timeline-left { text-align: right; padding-right: 40px; }
+  .timeline-right { padding-left: 40px; }
+  .timeline-dot {
+    width: 14px; height: 14px;
+    border: 2px solid var(--gold);
+    border-radius: 50%; margin: 4px auto 0;
+    background: var(--black);
+    position: relative; z-index: 1;
+  }
+  .timeline-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; color: var(--gold);
+    font-weight: 300;
+  }
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; color: var(--white);
+    margin-bottom: 10px;
+  }
+  .timeline-text {
+    font-size: 12px; color: var(--text-muted);
+    line-height: 1.9;
+  }
+
+  /* ── ENGAGEMENT PAGE ── */
+  .engagement-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 60px;
+    max-width: 1400px; margin: 60px auto 0;
+  }
+  .engagement-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4;
+  }
+  .engagement-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s;
+  }
+  .engagement-card:hover img { transform: scale(1.05); }
+  .engagement-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, transparent 60%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 40px 32px;
+  }
+  .engagement-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; color: var(--white); margin-bottom: 12px;
+  }
+  .engagement-text {
+    font-size: 12px; color: var(--text-muted); line-height: 1.8;
+  }
+
+  /* ── PAGE HERO COMMON ── */
+  .page-hero {
+    height: 55vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    text-align: center;
+  }
+  .page-hero img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.35;
+  }
+  .page-hero-content { position: relative; z-index: 2; }
+  .page-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(60px, 8vw, 100px);
+    font-weight: 300; color: var(--white); line-height: 1;
+  }
+  .page-hero-title em { font-style: italic; color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* ── QUOTE BLOCK ── */
+  .quote-block {
+    max-width: 800px; margin: 0 auto;
+    text-align: center; padding: 100px 60px;
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-style: italic; font-weight: 300;
+    color: var(--white); line-height: 1.4;
+    margin-bottom: 30px;
+  }
+  .quote-author {
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── GOLD SEPARATOR ── */
+  .gold-sep {
+    display: flex; align-items: center; justify-content: center;
+    gap: 20px; padding: 60px 0;
+  }
+  .gold-sep::before, .gold-sep::after {
+    content: ''; flex: 1; max-width: 100px; height: 1px;
+    background: var(--gold-dark);
+  }
+  .gold-sep-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 24px 30px; }
+    nav.scrolled { padding: 16px 30px; }
+    .nav-links { display: none; }
+    section { padding: 80px 30px; }
+    .chef-section { grid-template-columns: 1fr; gap: 60px; }
+    .chef-images { height: 500px; }
+    .services-grid { grid-template-columns: repeat(2,1fr); }
+    .experience-inner { grid-template-columns: 1fr; }
+    .menus-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-masonry { grid-template-columns: repeat(3,1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .contact-bar { flex-direction: column; gap: 30px; text-align: center; }
+    .contact-info { flex-wrap: wrap; justify-content: center; gap: 30px; }
+    .timeline::before { left: 20px; }
+    .timeline-item { grid-template-columns: 20px 1fr; }
+    .timeline-left { display: none; }
+    .timeline-right { padding-left: 30px; }
+    .engagement-grid { grid-template-columns: 1fr 1fr; }
+    .intro-strip { gap: 30px; flex-wrap: wrap; }
+  }
+
+  @media (max-width: 640px) {
+    section { padding: 60px 20px; }
+    nav { padding: 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .menus-grid { grid-template-columns: 1fr; }
+    .gallery-masonry { grid-template-columns: repeat(2,1fr); }
+    .footer-top { grid-template-columns: 1fr; }
+    .engagement-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 56px; }
+    .btn-outline { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="showPage('home')">La <span>Guestation</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Accueil</a></li>
+    <li><a href="#" onclick="showPage('histoire')">L'Histoire</a></li>
+    <li><a href="#" onclick="showPage('experience')">L'Expérience</a></li>
+    <li><a href="#" onclick="showPage('engagement')">Engagement</a></li>
+    <li><a href="#" onclick="showPage('galerie')">Galerie</a></li>
+    <li><a href="#" onclick="showPage('contact')" class="nav-cta">Réserver</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO VIDEO -->
+  <section class="hero" style="padding:0">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="https://cdn.shopify.com/videos/c/o/v/ab71c775863448788589ebafaf98742d.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Paris · Dubai · World</p>
+      <h1 class="hero-title">La<br><em>Guestation</em></h1>
+      <p class="hero-subtitle">Gastronomie Privée</p>
+      <p class="hero-tagline">Exclusive Modern French Culinary Experiences</p>
+      <div class="hero-locations">
+        <span>Paris</span>
+        <span class="sep">◆</span>
+        <span>Dubai</span>
+        <span class="sep">◆</span>
+        <span>Le Monde</span>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Découvrir</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <div class="intro-strip">
+    <div class="intro-strip-item">
+      <span class="intro-strip-num">15<span style="font-size:24px;color:var(--gold-dark)">+</span></span>
+      <span class="intro-strip-label">Années d'expérience</span>
+    </div>
+    <div class="intro-strip-sep"></div>
+    <div class="intro-strip-item">
+      <span class="intro-strip-num">2</span>
+      <span class="intro-strip-label">Destinations</span>
+    </div>
+    <div class="intro-strip-sep"></div>
+    <div class="intro-strip-item">
+      <span class="intro-strip-num">3</span>
+      <span class="intro-strip-label">Alumni Le Cordon Bleu</span>
+    </div>
+    <div class="intro-strip-sep"></div>
+    <div class="intro-strip-item">
+      <span class="intro-strip-num">12</span>
+      <span class="intro-strip-label">Convives max — Intimité totale</span>
+    </div>
+  </div>
+
+  <!-- TAGLINE QUOTE -->
+  <div class="quote-block reveal">
+    <p class="quote-text">"An intimate journey of Michelin-caliber indulgence — a culinary affair where every course is a love letter to the senses."</p>
+    <span class="quote-author">Chef Wii · La Guestation</span>
+  </div>
+
+  <!-- CHEF SECTION -->
+  <section style="background:var(--dark2); padding:120px 60px;">
+    <div class="chef-section reveal">
+      <div class="chef-images">
+        <img class="chef-img-main" src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu7.jpg?v=1775154593" alt="Chef Wii en cuisine">
+        <img class="chef-img-accent" src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo41.jpg?v=1775154751" alt="Plat gastronomique">
+        <div class="chef-cordon">Diplômé Le Cordon Bleu Paris</div>
+      </div>
+      <div>
+        <span class="section-eyebrow">02 — Meet the Chef</span>
+        <h2 class="section-title">Chef<br><em>Wii</em></h2>
+        <div class="gold-line"></div>
+        <p class="section-body">
+          At the heart of La Guestation is Chef Wii, raised and born in a humble province of Bataan, Philippines — a culinary visionary whose dream of becoming a chef began at the age of 15.
+        </p>
+        <br>
+        <p class="section-body">
+          A proud alumnus of Le Cordon Bleu Paris, Chef Wii has brought his refined touch to the private tables of celebrities, corporate leaders, and discerning gourmands. He now collaborates with two fellow Le Cordon Bleu alumni to deliver bespoke gastronomic journeys — fusing classic French techniques with modern sophistication.
+        </p>
+        <br>
+        <p class="section-body">
+          From intimate soirées in Parisian salons to sunset dinners on Dubai venues, each menu is a story, every flavor a memory.
+        </p>
+        <div style="margin-top:40px; display:flex; gap:30px; flex-wrap:wrap;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold)">Formation</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--white)">Le Cordon Bleu Paris</span>
+          </div>
+          <div style="width:1px;background:rgba(201,169,110,0.2)"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold)">Spécialité</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--white)">Gastronomie Française Moderne</span>
+          </div>
+        </div>
+        <div style="margin-top:40px;">
+          <a href="#" onclick="showPage('histoire')" class="btn-outline">Lire l'histoire</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="services-section">
+    <div style="max-width:1400px;margin:0 auto;">
+      <span class="section-eyebrow">03 — Services Offerts</span>
+      <h2 class="section-title reveal">Ce que<br>nous <em>créons</em></h2>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <span class="service-icon">🕯</span>
+        <h3 class="service-title">Dîner Privé</h3>
+        <p class="service-text">Hosted in an elegant Haussmannian house in the 7th arrondissement, Paris. An intimate five-course gastronomic affair thoughtfully paired with fine wines — curated for up to 12 guests. Each course is a refined expression of French culinary heritage, reimagined through a modern lens.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <span class="service-icon">🏛</span>
+        <h3 class="service-title">Événements Corporate</h3>
+        <p class="service-text">Tailored haute cuisine and artisanal canapés for executive gatherings, boardroom meetings, and distinguished corporate affairs. Each menu is meticulously designed to elevate the occasion — a captivating journey through refined French gastronomy.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <span class="service-icon">🛥</span>
+        <h3 class="service-title">Chef Privé à Domicile</h3>
+        <p class="service-text">An exquisite, bespoke in-home dining experience for discerning families, couples, and celebrities. From luxury yachts and alpine chalets to historic châteaux — we transform any venue into a stage for an unforgettable gastronomic journey.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <span class="service-icon">✦</span>
+        <h3 class="service-title">Collaborations Marques</h3>
+        <p class="service-text">Curated culinary collaborations for luxury brands seeking to elevate their identity. Each menu reflects your brand's essence — merging exceptional gastronomy with seamless elegance, crafting unforgettable moments for your most distinguished clientele.</p>
+        <div class="service-avail">Paris · Dubai</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE PREVIEW -->
+  <section style="padding:120px 60px;">
+    <div style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;">
+      <div class="reveal">
+        <span class="section-eyebrow">06 — L'Expérience</span>
+        <h2 class="section-title">Discrétion,<br><em>élégance</em><br>& raffinement.</h2>
+        <div class="gold-line"></div>
+        <p class="section-body">Every gathering is orchestrated with meticulous attention to detail — from market-fresh sourced ingredients to Michelin-style plating. An exquisite fine dining experience in the comfort of your home or venue of choice.</p>
+        <div style="margin-top:40px;display:flex;gap:40px;">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--gold);font-weight:300;line-height:1;">5</div>
+            <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-muted);margin-top:6px;">Courses</div>
+          </div>
+          <div style="width:1px;background:rgba(201,169,110,0.2)"></div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--gold);font-weight:300;line-height:1;">∞</div>
+            <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-muted);margin-top:6px;">Possibilités</div>
+          </div>
+          <div style="width:1px;background:rgba(201,169,110,0.2)"></div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--gold);font-weight:300;line-height:1;">100%</div>
+            <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-muted);margin-top:6px;">Sur mesure</div>
+          </div>
+        </div>
+        <div style="margin-top:40px;">
+          <a href="#" onclick="showPage('experience')" class="btn-primary">Voir l'expérience</a>
+        </div>
+      </div>
+      <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+        <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo49.jpg?v=1775154816" style="width:100%;aspect-ratio:4/5;object-fit:cover;" alt="">
+        <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo39.jpg?v=1775154816" style="width:100%;aspect-ratio:4/5;object-fit:cover;margin-top:40px;" alt="">
+        <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo53.jpg?v=1775154819" style="width:100%;aspect-ratio:4/5;object-fit:cover;" alt="">
+        <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo45.jpg?v=1775154816" style="width:100%;aspect-ratio:4/5;object-fit:cover;margin-top:40px;" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU CARDS -->
+  <section class="menus-section">
+    <span class="section-eyebrow">09 — Nos Signatures</span>
+    <h2 class="section-title reveal" style="margin-bottom:0;">Our Signature<br><em>Menus</em></h2>
+    <div class="menus-grid reveal">
+      <div class="menu-card">
+        <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo52.jpg?v=1775154816" alt="Gastronomie Française Moderne">
+        <div class="menu-card-overlay">
+          <div class="menu-card-title">Modern French Gastronomy</div>
+          <div class="menu-card-sub">Menu Signature</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo31.jpg?v=1775154817" alt="Fusion & Vins">
+        <div class="menu-card-overlay">
+          <div class="menu-card-title">Fusion Pairings & Premium Wines</div>
+          <div class="menu-card-sub">Sélection Sommelière</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo24.jpg?v=1775154818" alt="Haute Cuisine">
+        <div class="menu-card-overlay">
+          <div class="menu-card-title">A Haute Cuisine</div>
+          <div class="menu-card-sub">Expérience complète</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING CTA -->
+  <section class="booking-section">
+    <div class="booking-bg"></div>
+    <div class="booking-inner">
+      <div style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;">11 — Réservation</div>
+      <h2 class="booking-title">Réservez votre<br><em>expérience</em></h2>
+      <p class="booking-sub">Pour des dîners privés, événements corporate, ou expériences sur mesure à Paris et Dubai — contactez-nous pour créer votre moment unique.</p>
+      <a href="#" onclick="showPage('contact')" class="btn-primary">Réserver maintenant</a>
+      <a href="#" onclick="showPage('contact')" class="btn-outline">Nous contacter</a>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: HISTOIRE
+════════════════════════════════════════════════════════ -->
+<div id="page-histoire" class="page">
+  <div class="page-hero">
+    <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu8.jpg?v=1775154591" alt="">
+    <div style="position:absolute;inset:0;background:rgba(10,10,10,0.5)"></div>
+    <div class="page-hero-content">
+      <div style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Notre Histoire</div>
+      <h1 class="page-hero-title">L'<em>Histoire</em></h1>
+    </div>
+  </div>
+
+  <section style="padding:100px 60px;">
+    <div style="max-width:1000px;margin:0 auto;text-align:center;" class="reveal">
+      <h2 class="section-title">Une vocation<br>née à <em>15 ans</em></h2>
+      <div class="gold-line" style="margin:30px auto;"></div>
+      <p class="section-body" style="margin:0 auto;text-align:center;max-width:700px;">
+        Chef Wii est né et a grandi dans la province humble de Bataan, aux Philippines. Son rêve de devenir chef a commencé à l'âge de 15 ans — une passion absolue qui l'a conduit des cuisines familiales jusqu'aux tables les plus prestigieuses du monde.
+      </p>
+    </div>
+  </section>
+
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-year">15</div>
+      </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-right">
+        <h3 class="timeline-title">La Vocation</h3>
+        <p class="timeline-text">Né à Bataan, Philippines, Chef Wii découvre sa passion pour la gastronomie à l'âge de 15 ans. Un rêve qui deviendra une quête d'excellence culinaire à travers le monde.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-year" style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold)">Le Cordon Bleu</div>
+      </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-right">
+        <h3 class="timeline-title">Le Cordon Bleu Paris</h3>
+        <p class="timeline-text">Chef Wii intègre l'une des plus grandes institutions culinaires au monde, Le Cordon Bleu Paris — où il maîtrise les techniques classiques françaises et forge les bases de son style singulier. Il rejoint deux confrères Alumni du Cordon Bleu pour fonder La Guestation.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-year">Paris</div>
+      </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-right">
+        <h3 class="timeline-title">Les Tables Parisiennes</h3>
+        <p class="timeline-text">Installé dans un élégant appartement Haussmannien du 7ème arrondissement, Chef Wii commence à recevoir une clientèle de célébrités, dirigeants d'entreprise et fins gourmets dans le plus grand secret, pour des dîners privés d'exception.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-year">Dubai</div>
+      </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-right">
+        <h3 class="timeline-title">L'Expansion Dubai</h3>
+        <p class="timeline-text">La réputation de La Guestation franchit les frontières. Chef Wii et son équipe s'établissent saisonnièrement à Dubai, apportant l'essence de la gastronomie française moderne dans la cité dorée du Golfe.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-year" style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold)">Aujourd'hui</div>
+      </div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-right">
+        <h3 class="timeline-title">La Guestation</h3>
+        <p class="timeline-text">Une maison de gastronomie privée reconnue internationalement. Chef Wii et ses deux partenaires Alumni du Cordon Bleu proposent des expériences sur mesure d'une exigence Michelin — à Paris, Dubai, et dans les résidences les plus exclusives du monde.</p>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding:80px 60px;">
+    <div style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;" class="reveal">
+      <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu9.jpg?v=1775154593" style="width:100%;aspect-ratio:3/4;object-fit:cover;" alt="">
+      <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo40.jpg?v=1775154815" style="width:100%;aspect-ratio:3/4;object-fit:cover;margin-top:40px;" alt="">
+      <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo35.jpg?v=1775154814" style="width:100%;aspect-ratio:3/4;object-fit:cover;" alt="">
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: EXPÉRIENCE
+════════════════════════════════════════════════════════ -->
+<div id="page-experience" class="page">
+  <div class="page-hero">
+    <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo26.jpg?v=1775154816" alt="">
+    <div style="position:absolute;inset:0;background:rgba(10,10,10,0.5)"></div>
+    <div class="page-hero-content">
+      <div style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">L'Expérience</div>
+      <h1 class="page-hero-title">L'<em>Expérience</em></h1>
+    </div>
+  </div>
+
+  <section style="padding:100px 60px;">
+    <div class="experience-inner reveal">
+      <div>
+        <span class="section-eyebrow">Ce que nous offrons</span>
+        <h2 class="section-title">L'art de<br>recevoir <em>autrement</em></h2>
+        <div class="gold-line"></div>
+        <p class="section-body">Chaque expérience La Guestation est une symphonie soigneusement orchestrée — depuis les ingrédients sourcés aux marchés jusqu'au dressage Michelin, en passant par un service d'une discrétion absolue.</p>
+        <div class="experience-pillars">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <div class="pillar-content">
+              <h4>Discrétion & Élégance</h4>
+              <p>Un service irréprochable, invisible, et d'une discrétion totale. Vos moments restent les vôtres.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <div class="pillar-content">
+              <h4>Ingrédients sourcés au marché</h4>
+              <p>Chaque matin, nous sélectionnons les meilleurs produits de saison chez les artisans et producteurs locaux de confiance.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <div class="pillar-content">
+              <h4>Dressage Michelin</h4>
+              <p>L'excellence visuelle est aussi importante que le goût. Chaque assiette est une œuvre, pensée pour éveiller tous les sens.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">04</div>
+            <div class="pillar-content">
+              <h4>Fine Dining à domicile</h4>
+              <p>Votre résidence, yacht, chalet ou villa devient le cadre d'une expérience gastronomique hors du commun.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">05</div>
+            <div class="pillar-content">
+              <h4>Vins & Champagnes Premium</h4>
+              <p>Chaque menu est sublimé par une sélection de vins et champagnes de prestige, accordée avec précision à chaque course.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="experience-gallery reveal">
+        <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo36.jpg?v=1775154815" alt="" style="grid-column:span 2;aspect-ratio:16/9;">
+        <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo47.jpg?v=1775154812" alt="">
+        <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo20.jpg?v=1775154809" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- Nos menus signature -->
+  <section style="background:var(--dark2);padding:100px 60px;">
+    <div style="max-width:1400px;margin:0 auto;" class="reveal">
+      <span class="section-eyebrow">Nos Menus Signature</span>
+      <h2 class="section-title">Ce que nous<br><em>proposons</em></h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;">
+        <div style="background:var(--dark3);padding:50px 40px;border-top:2px solid var(--gold);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);margin-bottom:20px;">Modern French<br>Gastronomy</div>
+          <div class="gold-line"></div>
+          <p style="font-size:12px;color:var(--text-muted);line-height:1.9;">Une réinterprétation moderne des classiques français, par un regard affiné et créatif. Chaque plat rend hommage au terroir tout en repoussant les limites de la gastronomie contemporaine.</p>
+        </div>
+        <div style="background:var(--dark3);padding:50px 40px;margin-top:40px;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);margin-bottom:20px;">Fusion Pairings &<br>Premium Wines</div>
+          <div class="gold-line"></div>
+          <p style="font-size:12px;color:var(--text-muted);line-height:1.9;">Des associations audacieuses entre gastronomie française et influences mondiales, sublimées par une sélection de grands vins et champagnes choisis avec rigueur par notre sommelier.</p>
+        </div>
+        <div style="background:var(--dark3);padding:50px 40px;border-top:2px solid var(--gold);">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);margin-bottom:20px;">A Haute<br>Cuisine</div>
+          <div class="gold-line"></div>
+          <p style="font-size:12px;color:var(--text-muted);line-height:1.9;">L'expérience complète — cinq services d'une précision et d'une élégance absolues, pensés de la mise en bouche au mignardise comme un voyage sensoriel inoubliable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: ENGAGEMENT
+════════════════════════════════════════════════════════ -->
+<div id="page-engagement" class="page">
+  <div class="page-hero">
+    <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo8.jpg?v=1775154805" alt="">
+    <div style="position:absolute;inset:0;background:rgba(10,10,10,0.5)"></div>
+    <div class="page-hero-content">
+      <div style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Notre Engagement</div>
+      <h1 class="page-hero-title">L'<em>Engagement</em></h1>
+    </div>
+  </div>
+
+  <section style="padding:100px 60px;">
+    <div style="max-width:1400px;margin:0 auto;" class="reveal">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;">
+        <div>
+          <span class="section-eyebrow">Notre Philosophie</span>
+          <h2 class="section-title">Une cuisine<br>avec <em>âme</em></h2>
+          <div class="gold-line"></div>
+          <p class="section-body">Chef Wii ne cuisine pas pour remplir des assiettes — il crée des instants. Chaque dîner est une déclaration d'amour adressée aux sens, pensée pour ceux qui ne dînent pas seulement pour se nourrir, mais pour ressentir.</p>
+          <br>
+          <p class="section-body">Notre engagement porte sur trois piliers fondamentaux : la qualité absolue des produits, l'excellence de l'exécution, et la personnalisation totale de chaque expérience.</p>
+        </div>
+        <div>
+          <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo56.jpg?v=1775154804" style="width:100%;aspect-ratio:4/5;object-fit:cover;" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--dark2);padding:100px 60px;">
+    <div style="max-width:1400px;margin:0 auto;" class="reveal">
+      <span class="section-eyebrow">Nos Valeurs</span>
+      <h2 class="section-title">Ce qui nous<br><em>définit</em></h2>
+      <div class="engagement-grid" style="margin-top:60px;">
+        <div class="engagement-card">
+          <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo6.jpg?v=1775154802" alt="Produits de saison">
+          <div class="engagement-overlay">
+            <h3 class="engagement-title">Produits de Saison</h3>
+            <p class="engagement-text">Chaque matin aux marchés, nous sélectionnons les meilleurs produits du moment pour des plats d'une fraîcheur absolue.</p>
+          </div>
+        </div>
+        <div class="engagement-card">
+          <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo18.jpg?v=1775154795" alt="Précision Michelin">
+          <div class="engagement-overlay">
+            <h3 class="engagement-title">Précision Michelin</h3>
+            <p class="engagement-text">Formés au Cordon Bleu, nous appliquons les standards de l'excellence gastronomique à chaque prestation.</p>
+          </div>
+        </div>
+        <div class="engagement-card">
+          <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo10.jpg?v=1775154792" alt="Sur mesure">
+          <div class="engagement-overlay">
+            <h3 class="engagement-title">Sur Mesure Total</h3>
+            <p class="engagement-text">Aucun dîner ne ressemble à un autre. Chaque expérience est créée spécifiquement pour vous, selon vos goûts et vos envies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clientèle -->
+  <section style="padding:100px 60px;">
+    <div class="clientele-section reveal">
+      <span class="section-eyebrow">10 — Clientèle & Collaborations</span>
+      <h2 class="section-title">Une clientèle<br>d'<em>exception</em></h2>
+      <div class="gold-line"></div>
+      <p class="section-body">La Guestation est honorée de servir les plus grands noms de la scène internationale — célébrités, dirigeants, grandes familles et maisons de luxe — avec la même exigence absolue et la discrétion qui nous caractérisent.</p>
+      <div class="client-tags">
+        <div class="client-tag">Célébrités</div>
+        <div class="client-tag">Dirigeants d'entreprise</div>
+        <div class="client-tag">Familles UHNW</div>
+        <div class="client-tag">Maisons de Luxe</div>
+        <div class="client-tag">Yachts Privés</div>
+        <div class="client-tag">Châteaux & Villas</div>
+        <div class="client-tag">Événements Corporate</div>
+        <div class="client-tag">Activations de Marques</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: GALERIE
+════════════════════════════════════════════════════════ -->
+<div id="page-galerie" class="page">
+  <div class="page-hero">
+    <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo7.jpg?v=1775154783" alt="">
+    <div style="position:absolute;inset:0;background:rgba(10,10,10,0.5)"></div>
+    <div class="page-hero-content">
+      <div style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Galerie</div>
+      <h1 class="page-hero-title">La <em>Galerie</em></h1>
+    </div>
+  </div>
+
+  <section class="gallery-section" style="padding-top:80px;">
+    <div class="gallery-header">
+      <span class="section-eyebrow">Notre univers en images</span>
+      <h2 class="section-title reveal">L'art du<br><em>goût</em></h2>
+    </div>
+    <div class="gallery-masonry">
+      <div class="gallery-item tall"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo26.jpg?v=1775154816" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo49.jpg?v=1775154816" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo39.jpg?v=1775154816" alt=""></div>
+      <div class="gallery-item tall"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo53.jpg?v=1775154819" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo45.jpg?v=1775154816" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo52.jpg?v=1775154816" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo31.jpg?v=1775154817" alt=""></div>
+      <div class="gallery-item tall"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo24.jpg?v=1775154818" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo40.jpg?v=1775154815" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo35.jpg?v=1775154814" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo36.jpg?v=1775154815" alt=""></div>
+      <div class="gallery-item tall"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo47.jpg?v=1775154812" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo20.jpg?v=1775154809" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo8.jpg?v=1775154805" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo56.jpg?v=1775154804" alt=""></div>
+      <div class="gallery-item tall"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo6.jpg?v=1775154802" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo18.jpg?v=1775154795" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo10.jpg?v=1775154792" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo7.jpg?v=1775154783" alt=""></div>
+      <div class="gallery-item"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo41.jpg?v=1775154751" alt=""></div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE: CONTACT / RÉSERVATION
+════════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo47.jpg?v=1775154812" alt="">
+    <div style="position:absolute;inset:0;background:rgba(10,10,10,0.6)"></div>
+    <div class="page-hero-content">
+      <div style="font-size:9px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Réservation</div>
+      <h1 class="page-hero-title"><em>Réserver</em></h1>
+    </div>
+  </div>
+
+  <section style="padding:100px 60px;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;" class="reveal">
+      <div>
+        <span class="section-eyebrow">11 — Contact</span>
+        <h2 class="section-title">Créons votre<br><em>expérience</em></h2>
+        <div class="gold-line"></div>
+        <p class="section-body">Chaque expérience La Guestation est unique et conçue sur mesure. Contactez-nous pour discuter de votre projet — dîner privé, événement corporate, collaboration de marque — à Paris ou Dubai.</p>
+        <div style="margin-top:50px;display:flex;flex-direction:column;gap:36px;">
+          <div>
+            <div style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Disponibilités</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);">Paris — Toute l'année</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);">Dubai — Disponibilité saisonnière</div>
+          </div>
+          <div>
+            <div style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Capacité</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--white);">Jusqu'à 12 convives</div>
+          </div>
+          <div>
+            <div style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Services</div>
+            <div style="font-size:13px;color:var(--text-light);line-height:2;">Dîner Privé · Chef Privé à Domicile<br>Événements Corporate · Collaborations de Marques</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--dark2);padding:50px;border:1px solid rgba(201,169,110,0.15);">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--white);margin-bottom:40px;">Demande de Réservation</h3>
+          <div style="display:flex;flex-direction:column;gap:24px;">
+            <div>
+              <label style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;">Nom complet</label>
+              <input type="text" placeholder="Votre nom" style="width:100%;background:var(--dark3);border:1px solid rgba(201,169,110,0.2);color:var(--white);padding:14px 18px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:300;outline:none;transition:border-color 0.3s;" onfocus="this.style.borderColor='rgba(201,169,110,0.6)'" onblur="this.style.borderColor='rgba(201,169,110,0.2)'">
+            </div>
+            <div>
+              <label style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;">Email</label>
+              <input type="email" placeholder="votre@email.com" style="width:100%;background:var(--dark3);border:1px solid rgba(201,169,110,0.2);color:var(--white);padding:14px 18px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:300;outline:none;transition:border-color 0.3s;" onfocus="this.style.borderColor='rgba(201,169,110,0.6)'" onblur="this.style.borderColor='rgba(201,169,110,0.2)'">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div>
+                <label style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;">Destination</label>
+                <select style="width:100%;background:var(--dark3);border:1px solid rgba(201,169,110,0.2);color:var(--white);padding:14px 18px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:300;outline:none;">
+                  <option>Paris</option>
+                  <option>Dubai</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;">Nombre de convives</label>
+                <input type="number" placeholder="ex: 8" min="1" max="12" style="width:100%;background:var(--dark3);border:1px solid rgba(201,169,110,0.2);color:var(--white);padding:14px 18px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:300;outline:none;transition:border-color 0.3s;">
+              </div>
+            </div>
+            <div>
+              <label style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;">Service souhaité</label>
+              <select style="width:100%;background:var(--dark3);border:1px solid rgba(201,169,110,0.2);color:var(--white);padding:14px 18px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:300;outline:none;">
+                <option>Dîner Privé</option>
+                <option>Chef Privé à Domicile</option>
+                <option>Événement Corporate</option>
+                <option>Collaboration de Marque</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;">Message</label>
+              <textarea placeholder="Décrivez votre expérience idéale..." rows="4" style="width:100%;background:var(--dark3);border:1px solid rgba(201,169,110,0.2);color:var(--white);padding:14px 18px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:300;outline:none;resize:none;transition:border-color 0.3s;" onfocus="this.style.borderColor='rgba(201,169,110,0.6)'" onblur="this.style.borderColor='rgba(201,169,110,0.2)'"></textarea>
+            </div>
+            <button onclick="alert('Merci pour votre demande. Nous vous contacterons dans les 24h.')" class="btn-primary" style="width:100%;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;">Envoyer la demande</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     CONTACT BAR + FOOTER (shared)
+════════════════════════════════════════════════════════ -->
+<div class="contact-bar">
+  <div class="contact-info">
+    <div class="contact-item">
+      <span class="contact-label">Paris</span>
+      <span class="contact-val">7ème Arrondissement</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Dubai</span>
+      <span class="contact-val">Disponibilité saisonnière</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Formation</span>
+      <span class="contact-val">Alumni Le Cordon Bleu Paris</span>
+    </div>
+  </div>
+  <a href="#" onclick="showPage('contact')" class="btn-primary">Réserver une expérience</a>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="brand-name">La Guestation</span>
+      <span class="brand-sub">Gastronomie Privée</span>
+      <p>An intimate journey of Michelin-caliber indulgence — exclusive modern French culinary experiences in Paris & Dubai.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="#" onclick="showPage('home')">Accueil</a></li>
+        <li><a href="#" onclick="showPage('histoire')">L'Histoire</a></li>
+        <li><a href="#" onclick="showPage('experience')">L'Expérience</a></li>
+        <li><a href="#" onclick="showPage('engagement')">Engagement</a></li>
+        <li><a href="#" onclick="showPage('galerie')">Galerie</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Dîner Privé</a></li>
+        <li><a href="#">Chef Privé</a></li>
+        <li><a href="#">Corporate</a></li>
+        <li><a href="#">Collaborations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">Paris · 7ème arr.</a></li>
+        <li><a href="#">Dubai · Saisonnier</a></li>
+        <li><a href="#" onclick="showPage('contact')">Réserver</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 <em>La Guestation</em>. Gastronomie Privée. Tous droits réservés.</span>
+    <div class="footer-locations">
+      <span>Paris</span><span class="dot">◆</span><span>Dubai</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a,button,input,select,textarea').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width='16px'; cursor.style.height='16px'; ring.style.width='60px'; ring.style.height='60px'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width='8px'; cursor.style.height='8px'; ring.style.width='36px'; ring.style.height='36px'; });
+});
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── PAGE NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(initReveal, 100);
+}
+
+// ── SCROLL REVEAL ──
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => { if (!el.classList.contains('visible')) obs.observe(el); });
+}
+initReveal();
+</script>
+</body>
+</html>
