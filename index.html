@@ -3,720 +3,882 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>La Guestation — Gastronomie Privée · Paris & Dubai</title>
+<title>La Guestation &mdash; Curator of Bespoke Culinary Experiences</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --gold:#B8966A; --gold-l:#D4B896; --gold-d:#8A6840;
-  --white:#FFFFFF; --off:#FAF8F5; --cream:#F5F0E8; --beige:#EDE8DF;
-  --text:#1A1A1A; --mid:#4A4A4A; --soft:#888880;
-  --border:rgba(184,150,106,.2); --shadow:0 20px 60px rgba(0,0,0,.08);
+:root{
+  --bx:#8B0000;--gold:#C9A84C;--goldb:rgba(201,168,76,.4);--goldl:rgba(201,168,76,.12);
+  --cream:#F5F0E8;--cd:rgba(245,240,232,.6);--cx:rgba(245,240,232,.1);
+  --noir:#080808;--nd:#121212;--nm:#1A1A1A;
 }
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#fff;color:var(--text);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
-img{display:block;max-width:100%}
-a{text-decoration:none;color:inherit}
-button{cursor:none;border:none;background:none;font-family:inherit}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--noir);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
 
 /* CURSOR */
-#cur{position:fixed;z-index:9999;pointer-events:none;width:10px;height:10px;border-radius:50%;background:var(--gold);transform:translate(-50%,-50%);transition:width .3s,height .3s}
-#cur-ring{position:fixed;z-index:9998;pointer-events:none;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(184,150,106,.45);transform:translate(-50%,-50%);transition:width .3s,height .3s}
-@media(hover:none){#cur,#cur-ring{display:none}body{cursor:auto}}
+#cur,#curR{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+#cur{width:6px;height:6px;background:var(--gold);}
+#curR{width:26px;height:26px;border:1px solid var(--goldb);z-index:9998;transition:width .25s,height .25s,border-color .25s,opacity .25s;}
+body.hovering #curR{width:44px;height:44px;border-color:rgba(201,168,76,.8);}
 
 /* LOADER */
-#loader{position:fixed;inset:0;z-index:10000;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .7s,visibility .7s}
-#loader.hide{opacity:0;visibility:hidden}
-.l-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,5vw,50px);font-weight:300;letter-spacing:.12em;color:var(--text)}
-.l-logo em{font-style:italic;color:var(--gold)}
-.l-bar{width:160px;height:1px;background:var(--beige);position:relative;overflow:hidden}
-.l-bar::after{content:'';position:absolute;top:0;left:-100%;height:100%;width:100%;background:var(--gold);animation:lbar 1.6s ease forwards}
-@keyframes lbar{to{left:0}}
+#loader{position:fixed;inset:0;background:var(--noir);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .9s,visibility .9s;}
+#loader.out{opacity:0;visibility:hidden;}
+.ld-logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(2.2rem,5vw,3.8rem);color:var(--cream);opacity:0;animation:fiu .9s .4s forwards;letter-spacing:.02em;}
+.ld-logo em{color:var(--gold);font-style:normal;}
+.ld-bar{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:ldbar 1.5s .9s forwards;}
+.ld-sub{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--cd);opacity:0;animation:fiu .8s 1.4s forwards;}
+@keyframes ldbar{to{width:200px;}}
+@keyframes fiu{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:28px 60px;display:flex;align-items:center;justify-content:space-between;transition:padding .5s,background .5s,box-shadow .5s}
-nav.sc{padding:16px 60px;background:rgba(255,255,255,.96);backdrop-filter:blur(24px);box-shadow:0 1px 0 var(--border)}
-.n-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;letter-spacing:.12em;color:var(--text)}
-.n-logo em{font-style:italic;font-weight:300;color:var(--gold)}
-.n-links{display:flex;gap:36px;align-items:center;list-style:none}
-.n-links a{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);font-weight:400;transition:color .3s;position:relative}
-.n-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:100%;height:1px;background:var(--gold);transition:right .3s}
-.n-links a:hover{color:var(--gold)}
-.n-links a:hover::after{right:0}
-.n-cta{padding:10px 24px !important;border:1px solid var(--gold) !important;color:var(--gold) !important;transition:background .3s,color .3s !important}
-.n-cta::after{display:none !important}
-.n-cta:hover{background:var(--gold) !important;color:#fff !important}
-.burger{display:none;flex-direction:column;gap:5px;width:28px;cursor:pointer;z-index:1001}
-.burger span{display:block;height:1px;background:var(--text);transition:transform .4s,opacity .4s}
-.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.burger.open span:nth-child(2){opacity:0}
-.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.m-menu{position:fixed;inset:0;z-index:999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;transform:translateY(-100%);transition:transform .6s cubic-bezier(.77,0,.175,1);visibility:hidden}
-.m-menu.open{transform:translateY(0);visibility:visible}
-.m-menu a{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,8vw,48px);font-weight:300;color:var(--text);letter-spacing:.06em;transition:color .3s}
-.m-menu a:hover,.m-menu a.gold{color:var(--gold)}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;transition:all .4s;}
+nav.sc{background:rgba(8,8,8,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--goldl);padding:13px 48px;}
+.nl{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:var(--cream);text-decoration:none;cursor:none;letter-spacing:.02em;}
+.nl em{color:var(--gold);font-style:normal;}
+.nlinks{display:flex;gap:32px;list-style:none;}
+.nlinks a{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cd);text-decoration:none;transition:color .3s;cursor:none;position:relative;}
+.nlinks a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s;}
+.nlinks a:hover,.nlinks a.act{color:var(--cream);}
+.nlinks a:hover::after,.nlinks a.act::after{width:100%;}
+.lsw{display:flex;gap:8px;align-items:center;}
+.lb{background:none;border:none;cursor:none;color:var(--cd);font-family:'Jost',sans-serif;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;padding:3px 6px;transition:color .3s;}
+.lb.act{color:var(--gold);} .lb:hover{color:var(--cream);}
+.ldiv{color:var(--goldb);font-size:.6rem;}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px;}
+.ham span{display:block;width:22px;height:1px;background:var(--cream);transition:all .3s;}
+.nmob{display:none;position:fixed;inset:0;background:rgba(8,8,8,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:36px;}
+.nmob.open{display:flex;}
+.nmob a{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.2rem;color:var(--cream);text-decoration:none;cursor:none;transition:color .3s;opacity:0;animation:fiu .5s forwards;}
+.nmob.open a:nth-child(1){animation-delay:.05s;}
+.nmob.open a:nth-child(2){animation-delay:.1s;}
+.nmob.open a:nth-child(3){animation-delay:.15s;}
+.nmob.open a:nth-child(4){animation-delay:.2s;}
+.nmob.open a:nth-child(5){animation-delay:.25s;}
+.nmob.open a:nth-child(6){animation-delay:.3s;}
+.nmob a:hover{color:var(--gold);}
 
-/* HERO */
-.hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
-.h-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 40%,rgba(255,255,255,.55) 78%,#fff 100%)}
-.h-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:900px}
-.h-badge{display:inline-flex;align-items:center;gap:14px;font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:30px;opacity:0;animation:fup .9s .3s forwards}
-.h-badge::before,.h-badge::after{content:'';display:block;width:36px;height:1px;background:var(--gold-l)}
-.h-title{font-family:'Cormorant Garamond',serif;font-size:clamp(64px,11vw,128px);font-weight:300;line-height:.88;color:var(--text);opacity:0;animation:fup 1s .5s forwards}
-.h-title em{font-style:italic;color:var(--gold)}
-.h-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2.2vw,24px);font-style:italic;font-weight:300;color:var(--mid);margin:22px 0 10px;opacity:0;animation:fup .9s .7s forwards}
-.h-tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-bottom:44px;opacity:0;animation:fup .9s .85s forwards}
-.h-locs{display:inline-flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:0;animation:fup .9s 1s forwards}
-.h-locs .d{width:4px;height:4px;border-radius:50%;background:var(--gold-l)}
-.h-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fup .9s 1.4s forwards}
-.h-scroll span{font-size:8px;letter-spacing:.35em;text-transform:uppercase;color:var(--soft)}
-.sw{width:1px;height:55px;background:linear-gradient(var(--gold),transparent);animation:pulse 2.2s infinite}
+/* PAGE */
+.page{display:none;min-height:100vh;}.page.act{display:block;}
 
-/* MARQUEE */
-.mq{background:var(--gold);overflow:hidden;padding:16px 0}
-.mq-track{display:flex;gap:56px;width:max-content;animation:mqs 22s linear infinite}
-.mq-item{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.85);white-space:nowrap;font-weight:400;display:flex;align-items:center;gap:56px}
-.mq-item::after{content:'◆';font-size:7px}
-@keyframes mqs{to{transform:translateX(-50%)}}
-
-/* STATS */
-.stats{background:var(--off);padding:70px 60px;border-bottom:1px solid var(--border)}
-.s-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
-.stat{padding:40px;text-align:center;border-right:1px solid var(--border);transition:background .3s}
-.stat:last-child{border-right:none}
-.stat:hover{background:var(--cream)}
-.sn{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,70px);font-weight:300;color:var(--gold);line-height:1;margin-bottom:10px}
-.sl{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
-
-/* SECTION */
-.sec{padding:110px 60px}
-.ey{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.ey::before{content:'';display:block;width:26px;height:1px;background:var(--gold-l)}
-.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,6vw,76px);font-weight:300;line-height:1;color:var(--text)}
-.h2 em{font-style:italic;color:var(--gold)}
-.gr{width:50px;height:1px;background:var(--gold);margin:26px 0}
-.bt{font-size:14px;line-height:2;color:var(--mid);font-weight:300;max-width:540px}
-.btn{display:inline-block;padding:15px 40px;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:400;transition:.3s}
-.btn-d{background:var(--text);color:#fff}.btn-d:hover{background:var(--gold)}
-.btn-b{border:1px solid var(--gold);color:var(--gold)}.btn-b:hover{background:var(--gold);color:#fff}
-
-/* QUOTE */
-.quote-sec{background:var(--cream);padding:120px 60px;text-align:center;position:relative;overflow:hidden}
-.q-deco{position:absolute;top:-60px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:280px;line-height:1;color:rgba(184,150,106,.06);font-style:italic;pointer-events:none;user-select:none;white-space:nowrap}
-.q-text{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.5vw,42px);font-style:italic;font-weight:300;color:var(--text);line-height:1.45;max-width:880px;margin:0 auto 28px;position:relative}
-.q-auth{font-size:9.5px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);position:relative}
-
-/* CHEF */
-.chef-w{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
-.chef-vis{position:relative}
-.c-a{width:82%;aspect-ratio:3/4;object-fit:cover;filter:sepia(6%) contrast(1.04)}
-.c-b{position:absolute;bottom:-40px;right:0;width:50%;aspect-ratio:1/1.1;object-fit:cover;border:6px solid #fff;box-shadow:var(--shadow)}
-.c-badge{position:absolute;top:36px;right:72px;background:#fff;padding:12px 18px;border-left:2px solid var(--gold);box-shadow:var(--shadow);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:var(--mid);white-space:nowrap}
-.c-facts{display:flex;margin-top:38px;border:1px solid var(--border)}
-.cf{flex:1;padding:22px 26px;border-right:1px solid var(--border)}
-.cf:last-child{border-right:none}
-.cfl{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
-.cfv{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--text)}
-
-/* SERVICES */
-.sv-bg{background:var(--off)}
-.sv-grid{max-width:1320px;margin:56px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-.sc{background:#fff;padding:46px 34px;transition:background .4s;position:relative;overflow:hidden}
-.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
-.sc:hover::before{transform:scaleX(1)}
-.sc:hover{background:var(--cream)}
-.sc-num{font-family:'Cormorant Garamond',serif;font-size:50px;color:rgba(184,150,106,.13);font-weight:300;line-height:1;margin-bottom:26px}
-.sc-ico{font-size:24px;margin-bottom:16px}
-.sc-t{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;color:var(--text);margin-bottom:12px;letter-spacing:.04em}
-.sc-p{font-size:12px;line-height:1.9;color:var(--soft)}
-.sc-tag{margin-top:20px;font-size:8.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
-
-/* EXPERIENCE */
-.exp-w{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:100px;align-items:start}
-.pillar{padding:30px 0;border-bottom:1px solid var(--border);display:flex;gap:26px;align-items:flex-start;transition:padding-left .3s}
-.pillar:first-child{border-top:1px solid var(--border)}
-.pillar:hover{padding-left:10px}
-.pn{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold-l);font-weight:300;min-width:42px}
-.pt{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--text);margin-bottom:5px}
-.pp{font-size:12px;color:var(--soft);line-height:1.8}
-.exp-gal{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.exp-gal img{width:100%;object-fit:cover;transition:transform .5s}
-.exp-gal img:hover{transform:scale(1.03)}
-.exp-gal img:nth-child(1){aspect-ratio:1}
-.exp-gal img:nth-child(2){aspect-ratio:1;margin-top:30px}
-.exp-gal img:nth-child(3){aspect-ratio:1}
-.exp-gal img:nth-child(4){aspect-ratio:1;margin-top:-30px}
-
-/* MENUS */
-.mn-bg{background:var(--off)}
-.mn-grid{max-width:1320px;margin:56px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.mc{position:relative;overflow:hidden;cursor:none}
-.mc img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .7s cubic-bezier(.25,.46,.45,.94)}
-.mc:hover img{transform:scale(1.06)}
-.mc-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,26,26,.88) 0%,rgba(26,26,26,.15) 55%,transparent 100%)}
-.mc-body{position:absolute;bottom:0;left:0;right:0;padding:34px 26px;transform:translateY(8px);transition:transform .4s}
-.mc:hover .mc-body{transform:translateY(0)}
-.mc-t{font-family:'Cormorant Garamond',serif;font-size:23px;color:#fff;margin-bottom:5px}
-.mc-s{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-l)}
-
-/* CTA */
-.cta-sec{position:relative;overflow:hidden;padding:140px 60px;text-align:center;background:var(--off)}
-.cta-bg{position:absolute;inset:0;background-image:url('https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo26.jpg?v=1775154816');background-size:cover;background-position:center;filter:saturate(.4) brightness(1.3);opacity:.07}
-.cta-t{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,7vw,86px);font-weight:300;line-height:1;color:var(--text);margin-bottom:22px;position:relative}
-.cta-t em{font-style:italic;color:var(--gold)}
-.cta-s{font-size:14px;color:var(--mid);line-height:1.9;max-width:580px;margin:0 auto 46px;position:relative}
-.cta-btns{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;position:relative}
-
-/* GALLERY */
-.gal-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:200px;gap:4px}
-.gi{overflow:hidden}
-.gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:brightness(.9)}
-.gi:hover img{transform:scale(1.08);filter:brightness(1)}
-.gi.tall{grid-row:span 2}
-.gi.wide{grid-column:span 2}
-
-/* ENGAGEMENT CARDS */
-.eng-g{max-width:1320px;margin:50px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.ec{background:#fff;border:1px solid var(--border);padding:46px 34px;transition:box-shadow .4s,transform .4s;position:relative}
-.ec::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
-.ec:hover::before{transform:scaleX(1)}
-.ec:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
-.ec-ico{font-size:30px;margin-bottom:20px}
-.ec-t{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text);margin-bottom:12px}
-.ec-p{font-size:12.5px;color:var(--soft);line-height:1.9}
-
-/* FORM */
-.form-bg{background:var(--off)}
-.form-w{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px}
-.fi-lbl{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-.fi-val{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--text)}
-.form-box{background:#fff;padding:48px;border:1px solid var(--border)}
-.form-box h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;margin-bottom:32px;color:var(--text)}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fd{margin-bottom:18px}
-.fd label{display:block;margin-bottom:7px;font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-.fd input,.fd select,.fd textarea{width:100%;padding:13px 15px;background:var(--off);border:1px solid var(--border);color:var(--text);font-family:'Jost',sans-serif;font-size:13px;font-weight:300;outline:none;transition:border-color .3s,background .3s;appearance:none}
-.fd input:focus,.fd select:focus,.fd textarea:focus{border-color:var(--gold);background:#fff}
-.fd textarea{resize:none}
-.fsub{width:100%;padding:15px;background:var(--text);color:#fff;font-family:'Jost',sans-serif;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;cursor:none;transition:background .3s}
-.fsub:hover{background:var(--gold)}
-
-/* CLIENT TAGS */
-.ctags{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.ctag{padding:9px 20px;border:1px solid var(--border);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);transition:border-color .3s,color .3s,background .3s}
-.ctag:hover{border-color:var(--gold);color:var(--gold);background:rgba(184,150,106,.04)}
-
-/* PAGE HERO */
-.ph{height:58vh;min-height:400px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.52) saturate(.65)}
-.ph-in{position:relative;z-index:2;padding:0 24px}
-.ph-ey{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-l);margin-bottom:12px}
-.ph-t{font-family:'Cormorant Garamond',serif;font-size:clamp(54px,9vw,98px);font-weight:300;color:#fff;line-height:.92}
-.ph-t em{font-style:italic;color:var(--gold-l)}
-
-/* TIMELINE */
-.tl-w{max-width:820px;margin:60px auto 0;padding:0 20px}
-.tli{display:flex;gap:36px;margin-bottom:52px;align-items:flex-start}
-.tl-l{text-align:right;min-width:120px}
-.tl-yr{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,4vw,40px);color:var(--gold);font-weight:300}
-.tl-m{display:flex;flex-direction:column;align-items:center;padding-top:8px}
-.tl-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);background:#fff;flex-shrink:0}
-.tl-line{width:1px;flex:1;min-height:55px;background:var(--border)}
-.tl-r{flex:1}
-.tl-t{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--text);margin-bottom:7px}
-.tl-p{font-size:13px;color:var(--soft);line-height:1.85}
-
-/* FOOTER */
-footer{background:var(--text);color:rgba(255,255,255,.45)}
-.ft{padding:76px 60px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;border-bottom:1px solid rgba(255,255,255,.06)}
-.fb-logo{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;letter-spacing:.1em;color:#fff;margin-bottom:6px}
-.fb-logo em{font-style:italic;color:var(--gold)}
-.fb-sub{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:block}
-.fb-p{font-size:12px;line-height:1.8;max-width:250px}
-.fc h5{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
-.fc ul{list-style:none;display:flex;flex-direction:column;gap:11px}
-.fc a{font-size:12px;color:rgba(255,255,255,.4);transition:color .3s}
-.fc a:hover{color:var(--gold)}
-.fb-btm{padding:26px 60px;display:flex;align-items:center;justify-content:space-between}
-.fb-copy{font-size:10px;letter-spacing:.06em}
-.fb-copy em{color:var(--gold);font-style:normal}
-.fb-locs{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,169,110,.45);display:flex;gap:12px;align-items:center}
-.fb-sep{color:var(--gold);font-size:8px}
-
-/* PAGE SYSTEM */
-.page{display:none}.page.active{display:block}
+/* COMMON ATOMS */
+.lbl{font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.hl{width:44px;height:1px;background:var(--gold);margin-bottom:24px;}
+h1.T,h2.T{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--cream);}
+h1.T{font-size:clamp(2.5rem,6vw,5rem);line-height:1.05;}
+h2.T{font-size:clamp(1.8rem,3.5vw,3.2rem);line-height:1.1;}
+.txt{font-size:.87rem;line-height:1.92;color:var(--cd);}
+.sec{padding:88px 48px;max-width:1440px;margin:0 auto;}
+.sec0{padding:0 48px 88px;max-width:1440px;margin:0 auto;}
+.sh{text-align:center;margin-bottom:56px;}
 
 /* ANIMATIONS */
-@keyframes fup{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
-.rv{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s ease}
-.rv.in{opacity:1;transform:translateY(0)}
-.rv-l{opacity:0;transform:translateX(-34px);transition:opacity .85s ease,transform .85s ease}
-.rv-l.in{opacity:1;transform:translateX(0)}
-.rv-r{opacity:0;transform:translateX(34px);transition:opacity .85s ease,transform .85s ease}
-.rv-r.in{opacity:1;transform:translateX(0)}
-.stg>*{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
-.stg.in>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
-.stg.in>*:nth-child(2){opacity:1;transform:none;transition-delay:.12s}
-.stg.in>*:nth-child(3){opacity:1;transform:none;transition-delay:.24s}
-.stg.in>*:nth-child(4){opacity:1;transform:none;transition-delay:.36s}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .85s ease,transform .85s ease;}
+.rv.vis{opacity:1;transform:none;}
+.rv.fx{transform:translateX(-40px);}
+.rv.fx.vis{transform:none;}
+.rv.fr{transform:translateX(40px);}
+.rv.fr.vis{transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}.d5{transition-delay:.5s;}.d6{transition-delay:.6s;}
+
+/* FLOATING PARTICLES */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.particle{position:absolute;width:1px;height:1px;background:var(--gold);opacity:0;border-radius:50%;animation:float linear infinite;}
+@keyframes float{0%{opacity:0;transform:translateY(100vh) scale(0);}10%{opacity:.6;}90%{opacity:.2;}100%{opacity:0;transform:translateY(-100px) scale(1);}}
+
+/* PAGE HERO */
+.ph{position:relative;height:58vh;min-height:440px;display:flex;align-items:flex-end;overflow:hidden;}
+.ph-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 10s ease;}
+.ph-bg.zm{transform:scale(1.08);}
+.ph-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.3),rgba(8,8,8,.78));}
+.ph-c{position:relative;z-index:2;padding:0 48px 60px;}
+
+/* FOOTER */
+footer{background:var(--nd);border-top:1px solid var(--goldl);padding:60px 48px 40px;text-align:center;}
+.fl{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.8rem;color:var(--cream);margin-bottom:8px;}
+.fl em{color:var(--gold);font-style:normal;}
+.ft{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cd);margin-bottom:32px;}
+.flinks{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;list-style:none;margin-bottom:32px;}
+.flinks a{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cd);text-decoration:none;transition:color .3s;cursor:none;}
+.flinks a:hover{color:var(--gold);}
+.fdiv{height:1px;background:var(--goldl);margin-bottom:24px;}
+.fig{display:inline-flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;font-size:.62rem;letter-spacing:.15em;cursor:none;transition:opacity .3s;margin-bottom:16px;}
+.fig:hover{opacity:.7;}
+.fcp{font-size:.52rem;color:rgba(245,240,232,.22);letter-spacing:.08em;}
+
+/* INSTAGRAM CAROUSEL */
+.ig-section{background:var(--nm);padding:60px 0;overflow:hidden;}
+.ig-head{text-align:center;padding:0 48px;margin-bottom:40px;}
+.ig-track-wrap{overflow:hidden;position:relative;}
+.ig-track-wrap::before,.ig-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;}
+.ig-track-wrap::before{left:0;background:linear-gradient(to right,var(--nm),transparent);}
+.ig-track-wrap::after{right:0;background:linear-gradient(to left,var(--nm),transparent);}
+.ig-track{display:flex;gap:16px;animation:igscroll 30s linear infinite;}
+.ig-track:hover{animation-play-state:paused;}
+@keyframes igscroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.ig-card{flex-shrink:0;width:280px;aspect-ratio:1;overflow:hidden;position:relative;cursor:none;}
+.ig-card img,.ig-card video{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+.ig-card:hover img,.ig-card:hover video{transform:scale(1.06);}
+.ig-card-ov{position:absolute;inset:0;background:rgba(8,8,8,0);transition:background .4s;display:flex;align-items:center;justify-content:center;}
+.ig-card:hover .ig-card-ov{background:rgba(8,8,8,.5);}
+.ig-card-ico{color:var(--gold);font-size:2rem;opacity:0;transition:opacity .4s;text-decoration:none;cursor:none;}
+.ig-card:hover .ig-card-ico{opacity:1;}
+
+/* ========== HOME ========== */
+.hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-vid{position:absolute;inset:0;}
+.hero-vid video{width:100%;height:100%;object-fit:cover;}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.15) 0%,rgba(8,8,8,.05) 30%,rgba(8,8,8,.7) 70%,rgba(8,8,8,.97) 100%);}
+.hero-c{position:relative;z-index:2;padding:0 48px 88px;max-width:860px;opacity:0;animation:fiu 1.1s 2.3s forwards;}
+.hero-eye{font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.hero-q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,1.6vw,1.2rem);color:var(--cd);max-width:520px;line-height:1.72;border-left:2px solid var(--gold);padding-left:18px;margin:20px 0 36px;}
+.hero-cities{font-size:.62rem;letter-spacing:.38em;text-transform:uppercase;color:var(--cd);margin-bottom:10px;}
+.hero-cities em{color:var(--gold);font-style:normal;margin:0 8px;}
+.cbtn{display:inline-flex;align-items:center;gap:10px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);cursor:none;background:none;border:1px solid var(--goldb);font-family:'Jost',sans-serif;padding:14px 28px;transition:all .4s;position:relative;overflow:hidden;}
+.cbtn::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-100%);transition:transform .4s;}
+.cbtn:hover{color:var(--noir);border-color:var(--gold);}
+.cbtn:hover::before{transform:none;}
+.cbtn span{position:relative;z-index:1;}
+.hero-scroll{position:absolute;right:48px;bottom:88px;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fiu 1s 3s forwards;}
+.hero-scroll span{font-size:.48rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cd);writing-mode:vertical-lr;}
+.sline{width:1px;height:48px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sp 2.2s ease-in-out infinite;}
+@keyframes sp{0%,100%{opacity:.25;}55%{opacity:1;}}
+
+/* STATS avec compteur animé */
+.stats{background:var(--bx);display:grid;grid-template-columns:repeat(4,1fr);position:relative;overflow:hidden;}
+.stats::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.05),transparent);}
+.stat{text-align:center;padding:40px 24px;border-right:1px solid rgba(201,168,76,.15);position:relative;}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--gold);display:block;line-height:1;}
+.stat-l{font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,240,232,.65);margin-top:10px;display:block;}
+
+/* PROMISE */
+.promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.pimg{position:relative;height:580px;overflow:hidden;}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .9s;}
+.pimg:hover img{transform:scale(1.05);}
+.pimg::before{content:'';position:absolute;inset:16px;border:1px solid var(--goldb);z-index:1;pointer-events:none;transition:inset .4s;}
+.pimg:hover::before{inset:8px;}
+
+/* HOME CARDS */
+.hcards{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.hcard{position:relative;height:540px;overflow:hidden;cursor:none;}
+.hcard img{width:100%;height:100%;object-fit:cover;transition:transform .85s;}
+.hcard:hover img{transform:scale(1.07);}
+.hcard-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.92) 0%,rgba(8,8,8,.1) 55%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:40px 32px;}
+.hcard-tag{font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.hcard-ttl{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.6rem;font-weight:300;color:var(--cream);margin-bottom:18px;}
+.arw{display:inline-flex;align-items:center;gap:8px;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);background:none;border:none;cursor:none;font-family:'Jost',sans-serif;transition:gap .3s;}
+.arw::after{content:'→';}
+.hcard:hover .arw{gap:16px;}
+
+/* VIDEO SECTION */
+.vid-section{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:3px;}
+.vid-item{position:relative;aspect-ratio:9/16;overflow:hidden;cursor:none;}
+.vid-item video{width:100%;height:100%;object-fit:cover;transition:transform .8s;}
+.vid-item:hover video{transform:scale(1.04);}
+.vid-item-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.8) 0%,transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;}
+.vid-item-lbl{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--cream);}
+.vid-play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border:1px solid rgba(201,168,76,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.1rem;opacity:0;transition:opacity .4s,background .3s;}
+.vid-item:hover .vid-play-btn{opacity:1;}
+.vid-item:hover .vid-play-btn:hover{background:var(--gold);color:var(--noir);}
+
+/* HISTOIRE */
+.tl{margin-top:56px;}
+.tli{display:grid;grid-template-columns:80px 1fr;gap:0 40px;margin-bottom:56px;position:relative;}
+.tli::before{content:'';position:absolute;left:79px;top:10px;bottom:-56px;width:1px;background:linear-gradient(to bottom,var(--goldb),transparent);}
+.tli:last-child::before{display:none;}
+.tly{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--gold);font-style:italic;text-align:right;padding-top:4px;}
+.tldot{position:absolute;left:73px;top:8px;width:14px;height:14px;border:1px solid var(--gold);background:var(--noir);border-radius:50%;transition:background .3s;}
+.tli:hover .tldot{background:var(--gold);}
+.tlt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--cream);margin-bottom:8px;}
+.tltx{font-size:.84rem;line-height:1.88;color:var(--cd);}
+
+/* CHEF SPLIT */
+.csplit{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:580px;}
+.cimg{overflow:hidden;}
+.cimg img{width:100%;height:100%;object-fit:cover;transition:transform .9s;}
+.cimg:hover img{transform:scale(1.05);}
+.ctxt{background:var(--bx);padding:72px 56px;display:flex;flex-direction:column;justify-content:center;}
+
+/* MOSAIC */
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+.mos-item{overflow:hidden;cursor:none;position:relative;}
+.mos-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s,filter .5s;filter:grayscale(15%);}
+.mos-item:hover img{transform:scale(1.06);filter:none;}
+.mos-item.m1{aspect-ratio:3/4;}
+.mos-item.m2{aspect-ratio:1;}
+.mos-item.mw{grid-column:span 2;aspect-ratio:16/9;}
+
+/* VALS */
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.val{background:var(--nm);padding:52px 40px;border-top:2px solid transparent;transition:border-color .35s,background .35s;}
+.val:hover{border-color:var(--gold);background:#1f1f1f;}
+.val-n{font-family:'Cormorant Garamond',serif;font-size:3rem;font-style:italic;color:var(--gold);margin-bottom:18px;line-height:1;}
+.val-t{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);margin-bottom:14px;}
+.val-x{font-size:.83rem;line-height:1.85;color:var(--cd);}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.svc{position:relative;height:460px;overflow:hidden;cursor:none;}
+.svc img,.svc video{width:100%;height:100%;object-fit:cover;transition:transform .85s;filter:brightness(.7);}
+.svc:hover img,.svc:hover video{transform:scale(1.06);filter:brightness(.45);}
+.svc-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:32px 28px;background:linear-gradient(to top,rgba(139,0,0,.92) 0%,transparent 55%);transition:background .5s;}
+.svc:hover .svc-ov{background:linear-gradient(to top,rgba(139,0,0,.98),rgba(8,8,8,.55));}
+.svc-ico{font-size:1.6rem;color:var(--gold);margin-bottom:12px;opacity:0;transform:translateY(12px);transition:all .4s;}
+.svc:hover .svc-ico{opacity:1;transform:none;}
+.svc-ttl{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--cream);margin-bottom:10px;}
+.svc-d{font-size:.78rem;line-height:1.7;color:rgba(245,240,232,.75);max-height:0;overflow:hidden;transition:max-height .5s;}
+.svc:hover .svc-d{max-height:130px;}
+.wine{background:var(--bx);padding:80px 48px;text-align:center;position:relative;overflow:hidden;}
+.wine::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,168,76,.08),transparent 70%);}
+.wps{display:flex;justify-content:center;align-items:center;gap:56px;flex-wrap:wrap;margin-top:52px;}
+.wp{display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.65;transition:opacity .35s,transform .35s;}
+.wp:hover{opacity:1;transform:translateY(-4px);}
+.wp-n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--gold);}
+.wp-s{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cd);}
+.wdv{width:1px;height:40px;background:var(--goldb);}
+
+/* EXPERIENCES */
+.emsnry{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+.exi{position:relative;overflow:hidden;cursor:none;min-height:280px;}
+.exi.tall{grid-row:span 2;min-height:562px;}
+.exi.wide2{grid-column:span 2;}
+.exi img,.exi video{width:100%;height:100%;object-fit:cover;transition:transform .75s;filter:grayscale(12%);}
+.exi:hover img,.exi:hover video{transform:scale(1.06);filter:none;}
+.exi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.9) 0%,transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;}
+.exi-ttl{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--cream);}
+.exi-sub{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:4px;}
+
+/* REELS */
+.reels-g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;}
+.reel{position:relative;aspect-ratio:9/16;background:var(--nm);overflow:hidden;border:1px solid var(--goldl);cursor:none;transition:border-color .3s;}
+.reel:hover{border-color:var(--goldb);}
+.reel video{width:100%;height:100%;object-fit:cover;opacity:.5;transition:opacity .3s;}
+.reel:hover video{opacity:.7;}
+.reel-pl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
+.reel-btn{width:54px;height:54px;border:1px solid var(--goldb);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.1rem;text-decoration:none;transition:all .3s;cursor:none;}
+.reel-btn:hover{background:var(--gold);color:var(--noir);border-color:var(--gold);}
+.reel-lbl{font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cd);}
+
+/* TESTI */
+.testi-g{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:52px;}
+.testi{background:var(--nm);padding:40px 32px;border-top:2px solid transparent;transition:border-color .35s,background .35s;position:relative;overflow:hidden;}
+.testi::before{content:'“';position:absolute;top:-10px;right:20px;font-family:'Cormorant Garamond',serif;font-size:8rem;color:var(--goldl);line-height:1;pointer-events:none;}
+.testi:hover{border-color:var(--gold);background:#1e1e1e;}
+.stars{color:var(--gold);font-size:.72rem;letter-spacing:3px;margin-bottom:16px;}
+.testi-q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.97rem;line-height:1.72;color:var(--cream);margin-bottom:22px;position:relative;z-index:1;}
+.testi-n{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:400;}
+.testi-r{font-size:.58rem;color:var(--cd);margin-top:3px;}
+
+/* GALERIE */
+.gal-g{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+.gi{overflow:hidden;cursor:none;position:relative;}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .75s,filter .5s;filter:grayscale(12%);}
+.gi:hover img{transform:scale(1.05);filter:none;}
+.gi.g1{aspect-ratio:3/4;}
+.gi.g2{aspect-ratio:1;}
+.gi.g3{aspect-ratio:16/10;}
+.gi.gw{grid-column:span 2;aspect-ratio:16/9;}
+
+/* CONTACT */
+.ctlay{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.cit{display:flex;gap:18px;margin-bottom:28px;}
+.cico{width:40px;height:40px;border:1px solid var(--goldb);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.9rem;flex-shrink:0;margin-top:2px;transition:background .3s;}
+.cit:hover .cico{background:var(--goldb);}
+.c-lb{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+.c-v{font-size:.85rem;color:var(--cream);line-height:1.55;}
+.c-v a{color:var(--cream);text-decoration:none;transition:color .3s;}
+.c-v a:hover{color:var(--gold);}
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--cx);border:1px solid rgba(201,168,76,.25);color:var(--cream);padding:14px 16px;font-family:'Jost',sans-serif;font-size:.82rem;font-weight:300;outline:none;transition:border-color .3s,background .3s;-webkit-appearance:none;cursor:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);background:rgba(201,168,76,.05);}
+.fg select option{background:var(--noir);}
+.fg textarea{resize:vertical;min-height:115px;}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sbtn{width:100%;background:transparent;border:1px solid var(--bx);color:var(--cream);padding:18px;font-family:'Jost',sans-serif;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;cursor:none;transition:all .4s;position:relative;overflow:hidden;margin-top:8px;}
+.sbtn::before{content:'';position:absolute;inset:0;background:var(--bx);transform:translateX(-100%);transition:transform .4s;}
+.sbtn:hover::before{transform:none;}
+.sbtn:hover{border-color:var(--bx);}
+.sbtn span{position:relative;z-index:1;}
+.cphotos{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:44px;}
+.cphotos img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s;}
+.cphotos img:hover{transform:scale(1.03);}
 
 /* RESPONSIVE */
 @media(max-width:1100px){
-  nav{padding:20px 28px}.nav.sc{padding:14px 28px}
-  .n-links{display:none}.burger{display:flex}
-  .sec{padding:76px 28px}
-  .chef-w{grid-template-columns:1fr;gap:56px}
-  .c-b{width:44%}
-  .s-inner{grid-template-columns:repeat(2,1fr)}
-  .stat{border-right:none;border-bottom:1px solid var(--border)}
-  .stat:nth-child(odd){border-right:1px solid var(--border)}
-  .stat:last-child{border-bottom:none}
-  .sv-grid{grid-template-columns:repeat(2,1fr)}
-  .exp-w{grid-template-columns:1fr}
-  .mn-grid{grid-template-columns:1fr 1fr}
-  .eng-g{grid-template-columns:1fr 1fr}
-  .form-w{grid-template-columns:1fr;gap:46px}
-  .ft{grid-template-columns:1fr 1fr}
-  .gal-grid{grid-template-columns:repeat(3,1fr)}
-  .stats{padding:50px 28px}
-  .cta-sec{padding:100px 28px}
-  .quote-sec{padding:80px 28px}
+.promise-grid,.ctlay,.csplit{grid-template-columns:1fr;}
+.cimg{height:380px;}
+.svc-grid{grid-template-columns:repeat(2,1fr);}
+.stats{grid-template-columns:repeat(2,1fr);}
+.emsnry,.gal-g{grid-template-columns:repeat(2,1fr);}
+.exi.tall,.exi.wide2{grid-column:span 1;grid-row:span 1;}
+.testi-g{grid-template-columns:repeat(2,1fr);}
+.mosaic{grid-template-columns:repeat(2,1fr);}
+.mos-item.mw{grid-column:span 1;}
+.hcards{grid-template-columns:1fr;}
+.vid-section{grid-template-columns:1fr;}
+.vals{grid-template-columns:1fr;}
+.reels-g{grid-template-columns:repeat(2,1fr);}
+.wps{gap:32px;}.wdv{display:none;}
 }
-@media(max-width:660px){
-  .sec{padding:56px 18px}
-  nav{padding:16px 18px}
-  .s-inner{grid-template-columns:1fr 1fr}
-  .stat{padding:26px 14px;border-right:none !important;border-bottom:1px solid var(--border) !important}
-  .stat:nth-child(odd){border-right:1px solid var(--border) !important}
-  .sv-grid{grid-template-columns:1fr}
-  .mn-grid{grid-template-columns:1fr}
-  .eng-g{grid-template-columns:1fr}
-  .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
-  .gi.wide{grid-column:span 1}
-  .ft{grid-template-columns:1fr;padding:44px 18px}
-  .fb-btm{flex-direction:column;gap:12px;padding:22px 18px;text-align:center}
-  .form-box{padding:26px 16px}
-  .frow{grid-template-columns:1fr}
-  .cta-sec{padding:72px 18px}
-  .quote-sec{padding:72px 18px}
-  .tli{gap:16px}
-  .tl-l{min-width:74px}
-  .c-badge{display:none}
-  .h-title{font-size:clamp(52px,14vw,84px)}
-  .cta-t{font-size:clamp(40px,11vw,68px)}
+@media(max-width:768px){
+nav{padding:16px 24px;}nav.sc{padding:11px 24px;}
+.nlinks,.lsw{display:none;}.ham{display:flex;}
+.sec{padding:56px 24px;}.sec0{padding:0 24px 56px;}
+.ph-c{padding:0 24px 48px;}
+.hero-c,.hero-scroll{padding-left:24px;}
+.hero-scroll{right:24px;}
+.svc-grid{grid-template-columns:1fr;}
+.testi-g{grid-template-columns:1fr;}
+.gal-g{grid-template-columns:repeat(2,1fr);}
+.emsnry{grid-template-columns:repeat(2,1fr);}
+.reels-g{grid-template-columns:repeat(2,1fr);}
+.frow2{grid-template-columns:1fr;}
+.ig-card{width:220px;}
 }
 </style>
 </head>
 <body>
+<div id="particles"></div>
+<div id="cur"></div><div id="curR"></div>
 
-<div id="loader"><div class="l-logo">La <em>Guestation</em></div><div class="l-bar"></div></div>
-<div id="cur"></div><div id="cur-ring"></div>
-
-<!-- MOBILE MENU -->
-<div class="m-menu" id="mm">
-  <a href="#" onclick="go('home');tm()">Accueil</a>
-  <a href="#" onclick="go('histoire');tm()">L'Histoire</a>
-  <a href="#" onclick="go('experience');tm()">L'Expérience</a>
-  <a href="#" onclick="go('engagement');tm()">Engagement</a>
-  <a href="#" onclick="go('galerie');tm()">Galerie</a>
-  <a href="#" class="gold" onclick="go('contact');tm()">Réserver</a>
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo"><em>LA</em> guestation</div>
+  <div class="ld-bar"></div>
+  <div class="ld-sub">Paris &middot; Cannes &middot; Bordeaux &middot; Dubai</div>
 </div>
 
 <!-- NAV -->
-<nav id="nb">
-  <a href="#" class="n-logo" onclick="go('home')">La <em>Guestation</em></a>
-  <ul class="n-links">
-    <li><a href="#" onclick="go('home')">Accueil</a></li>
-    <li><a href="#" onclick="go('histoire')">L'Histoire</a></li>
-    <li><a href="#" onclick="go('experience')">L'Expérience</a></li>
-    <li><a href="#" onclick="go('engagement')">Engagement</a></li>
-    <li><a href="#" onclick="go('galerie')">Galerie</a></li>
-    <li><a href="#" onclick="go('contact')" class="n-cta">Réserver</a></li>
+<nav id="nav">
+  <a href="#" class="nl" onclick="go('home');return false;"><em>LA</em> guestation</a>
+  <ul class="nlinks">
+    <li><a href="#" id="n-home" class="act" onclick="go('home');return false;" data-fr="Accueil" data-en="Home">Accueil</a></li>
+    <li><a href="#" id="n-histoire" onclick="go('histoire');return false;" data-fr="Notre Histoire" data-en="Our Story">Notre Histoire</a></li>
+    <li><a href="#" id="n-services" onclick="go('services');return false;" data-fr="Services" data-en="Services">Services</a></li>
+    <li><a href="#" id="n-experiences" onclick="go('experiences');return false;" data-fr="Exp&#233;riences" data-en="Experiences">Exp&#233;riences</a></li>
+    <li><a href="#" id="n-galerie" onclick="go('galerie');return false;" data-fr="Galerie" data-en="Gallery">Galerie</a></li>
+    <li><a href="#" id="n-contact" onclick="go('contact');return false;" data-fr="Contact" data-en="Contact">Contact</a></li>
   </ul>
-  <div class="burger" id="bg" onclick="tm()"><span></span><span></span><span></span></div>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div class="lsw"><button class="lb act" onclick="setLang('fr')">FR</button><span class="ldiv">|</span><button class="lb" onclick="setLang('en')">EN</button></div>
+    <button class="ham" id="ham" onclick="toggleMob()"><span></span><span></span><span></span></button>
+  </div>
 </nav>
 
-<!-- ══ HOME ══ -->
-<div id="page-home" class="page active">
-
-<section class="hero" style="padding:0">
-  <video autoplay muted loop playsinline><source src="https://cdn.shopify.com/videos/c/o/v/ab71c775863448788589ebafaf98742d.mp4" type="video/mp4"></video>
-  <div class="h-grad"></div>
-  <div class="h-content">
-    <div class="h-badge">Paris · Dubai · Le Monde</div>
-    <h1 class="h-title">La<br><em>Guestation</em></h1>
-    <p class="h-sub">Gastronomie Privée</p>
-    <p class="h-tag">Exclusive Modern French Culinary Experiences</p>
-    <div class="h-locs"><span>Paris</span><span class="d"></span><span>Dubai</span><span class="d"></span><span>Sur mesure</span></div>
-  </div>
-  <div class="h-scroll"><span>Découvrir</span><div class="sw"></div></div>
-</section>
-
-<div class="mq">
-  <div class="mq-track">
-    <span class="mq-item">Gastronomie Française Moderne</span>
-    <span class="mq-item">Alumni Le Cordon Bleu Paris</span>
-    <span class="mq-item">Dîner Privé · Paris · Dubai</span>
-    <span class="mq-item">Chef Privé à Domicile</span>
-    <span class="mq-item">Michelin-caliber Indulgence</span>
-    <span class="mq-item">Fusion Pairings · Premium Wines</span>
-    <span class="mq-item">Gastronomie Française Moderne</span>
-    <span class="mq-item">Alumni Le Cordon Bleu Paris</span>
-    <span class="mq-item">Dîner Privé · Paris · Dubai</span>
-    <span class="mq-item">Chef Privé à Domicile</span>
-    <span class="mq-item">Michelin-caliber Indulgence</span>
-    <span class="mq-item">Fusion Pairings · Premium Wines</span>
-  </div>
+<div class="nmob" id="nmob">
+  <a href="#" onclick="go('home');toggleMob();return false;">Accueil</a>
+  <a href="#" onclick="go('histoire');toggleMob();return false;">Notre Histoire</a>
+  <a href="#" onclick="go('services');toggleMob();return false;">Services</a>
+  <a href="#" onclick="go('experiences');toggleMob();return false;">Exp&#233;riences</a>
+  <a href="#" onclick="go('galerie');toggleMob();return false;">Galerie</a>
+  <a href="#" onclick="go('contact');toggleMob();return false;">Contact</a>
 </div>
+
+<!-- ==================== HOME ==================== -->
+<div id="page-home" class="page act">
+
+<section class="hero">
+  <div class="hero-vid"><video autoplay muted loop playsinline src="https://cdn.shopify.com/videos/c/o/v/ab71c775863448788589ebafaf98742d.mp4"></video></div>
+  <div class="hero-ov"></div>
+  <div class="hero-c">
+    <div class="hero-eye" data-fr="Chef Wii (Louie) &mdash; Le Cordon Bleu Paris" data-en="Chef Wii (Louie) &mdash; Le Cordon Bleu Paris">Chef Wii (Louie) &mdash; Le Cordon Bleu Paris</div>
+    <h1 class="T" data-fr="Curator of Bespoke<br>Culinary Experiences" data-en="Curator of Bespoke<br>Culinary Experiences">Curator of Bespoke<br>Culinary Experiences</h1>
+    <div class="hero-cities">Paris<em>&middot;</em>Cannes<em>&middot;</em>Bordeaux<em>&middot;</em>Dubai</div>
+    <div class="hero-q" data-fr="&laquo;&nbsp;Un repas n&apos;est jamais simplement de la nourriture. C&apos;est une exp&eacute;rience, une histoire, un souvenir en attente d&apos;&ecirc;tre cr&eacute;&eacute;&nbsp;&raquo;" data-en="&laquo;&nbsp;A meal is never just food. It&apos;s an experience, a story, a memory waiting to be created.&nbsp;&raquo;">&laquo;&nbsp;Un repas n&apos;est jamais simplement de la nourriture. C&apos;est une exp&eacute;rience, une histoire, un souvenir en attente d&apos;&ecirc;tre cr&eacute;&eacute;&nbsp;&raquo;</div>
+    <button class="cbtn" onclick="go('contact')"><span data-fr="R&#233;server une exp&#233;rience" data-en="Book an experience">R&#233;server une exp&#233;rience</span></button>
+  </div>
+  <div class="hero-scroll"><span data-fr="D&#233;filer" data-en="Scroll">D&#233;filer</span><div class="sline"></div></div>
+</section>
 
 <div class="stats">
-  <div class="s-inner stg">
-    <div class="stat"><div class="sn">15<span style="font-size:.5em">+</span></div><div class="sl">Années d'expérience</div></div>
-    <div class="stat"><div class="sn">2</div><div class="sl">Destinations · Paris & Dubai</div></div>
-    <div class="stat"><div class="sn">3</div><div class="sl">Alumni Le Cordon Bleu</div></div>
-    <div class="stat"><div class="sn">12</div><div class="sl">Convives max — Intimité absolue</div></div>
-  </div>
-</div>
-
-<div class="quote-sec">
-  <div class="q-deco">"</div>
-  <p class="q-text rv">"An intimate journey of Michelin‑caliber indulgence — a culinary affair where every course is a love letter to the senses, crafted for those who dine not just to eat, but to feel."</p>
-  <span class="q-auth rv">Chef Wii · La Guestation</span>
+  <div class="stat rv"><span class="stat-n" data-count="100">0</span><span class="stat-l" data-fr="&#201;v&#233;nements" data-en="Events">&#201;v&#233;nements</span></div>
+  <div class="stat rv d1"><span class="stat-n" data-count="4">0</span><span class="stat-l" data-fr="Villes" data-en="Cities">Villes</span></div>
+  <div class="stat rv d2"><span class="stat-n">&#9733;</span><span class="stat-l">Le Cordon Bleu Paris</span></div>
+  <div class="stat rv d3"><span class="stat-n">5&#9733;</span><span class="stat-l" data-fr="Avis clients" data-en="Client reviews">Avis clients</span></div>
 </div>
 
 <section class="sec">
-  <div class="chef-w">
-    <div class="chef-vis rv-l">
-      <img class="c-a" src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu7.jpg?v=1775154593" alt="Chef Wii">
-      <img class="c-b" src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu8.jpg?v=1775154591" alt="Le Cordon Bleu">
-      <div class="c-badge">Diplômé Le Cordon Bleu Paris</div>
+  <div class="promise-grid">
+    <div class="rv fx">
+      <div class="lbl" data-fr="La Promesse" data-en="The Promise">La Promesse</div>
+      <div class="hl"></div>
+      <h2 class="T" data-fr="L&apos;Art de la Table" data-en="The Art of the Table">L&apos;Art de la Table</h2><br>
+      <p class="txt" data-fr="La Guestation cr&eacute;e des exp&eacute;riences culinaires immersives o&ugrave; gastronomie, vins et art se rencontrent. Chaque &eacute;v&eacute;nement transcende le simple repas pour devenir un voyage gastronomique inoubliable." data-en="La Guestation curates immersive culinary experiences where gastronomy, wine, and artistry converge. Every event transcends the simple meal to become an unforgettable gastronomic journey.">La Guestation cr&eacute;e des exp&eacute;riences culinaires immersives o&ugrave; gastronomie, vins et art se rencontrent. Chaque &eacute;v&eacute;nement transcende le simple repas pour devenir un voyage gastronomique inoubliable.</p><br>
+      <p class="txt" data-fr="Du choix du vin parfait &agrave; la conception de menus refl&eacute;tant le go&ucirc;t, la saison et le lieu &mdash; nous fa&ccedil;onnons des moments qui persistent bien apr&egrave;s le dernier plat." data-en="From selecting the perfect wine to designing menus that reflect taste, season, and locale &mdash; we craft moments that linger long after the last bite.">Du choix du vin parfait &agrave; la conception de menus refl&eacute;tant le go&ucirc;t, la saison et le lieu &mdash; nous fa&ccedil;onnons des moments qui persistent bien apr&egrave;s le dernier plat.</p><br><br>
+      <button class="cbtn" onclick="go('histoire')"><span data-fr="Notre Histoire" data-en="Our Story">Notre Histoire</span></button>
     </div>
-    <div class="rv-r">
-      <div class="ey">02 — Meet the Chef</div>
-      <h2 class="h2">Chef<br><em>Wii</em></h2>
-      <div class="gr"></div>
-      <p class="bt">At the heart of La Guestation is Chef Wii — born in Bataan, Philippines, whose dream of becoming a chef began at the age of 15. A proud alumnus of Le Cordon Bleu Paris, he has brought his refined touch to the private tables of celebrities, corporate leaders, and discerning gourmands.</p>
-      <br>
-      <p class="bt">He collaborates with two fellow Le Cordon Bleu alumni to deliver bespoke gastronomic journeys — fusing classic French techniques with modern sophistication. From Parisian salons to Dubai sunset dinners, each menu is a story, every flavor a memory.</p>
-      <div class="c-facts">
-        <div class="cf"><div class="cfl">Formation</div><div class="cfv">Le Cordon Bleu Paris</div></div>
-        <div class="cf"><div class="cfl">Origine</div><div class="cfv">Bataan, Philippines</div></div>
-        <div class="cf"><div class="cfl">Spécialité</div><div class="cfv">Gastronomie Française Moderne</div></div>
-      </div>
-      <div style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap">
-        <a href="#" onclick="go('histoire')" class="btn btn-d">Lire l'histoire</a>
-        <a href="#" onclick="go('contact')" class="btn btn-b">Réserver</a>
-      </div>
-    </div>
+    <div class="pimg rv fr"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/DSC07364-Avec_accentuation-Bruit_a42d27bf-a1f9-43e5-9b5d-f06f6268e322.jpg?v=1776884492" alt="La Guestation" loading="lazy"></div>
   </div>
 </section>
 
-<section class="sec sv-bg">
-  <div style="max-width:1320px;margin:0 auto">
-    <div class="ey rv">03 — Services Offerts</div>
-    <h2 class="h2 rv">Ce que nous <em>créons</em></h2>
-  </div>
-  <div class="sv-grid stg">
-    <div class="sc"><div class="sc-num">01</div><div class="sc-ico">🕯</div><h3 class="sc-t">Dîner Privé</h3><p class="sc-p">Hosted in an elegant Haussmannian house in the 7th arrondissement, Paris. A five-course gastronomic affair paired with fine wines for up to 12 guests.</p><div class="sc-tag">Paris · 7ème arr.</div></div>
-    <div class="sc"><div class="sc-num">02</div><div class="sc-ico">🏛</div><h3 class="sc-t">Événements Corporate</h3><p class="sc-p">Tailored haute cuisine and artisanal canapés for executive gatherings, boardroom meetings, and distinguished corporate affairs.</p><div class="sc-tag">Paris · Dubai</div></div>
-    <div class="sc"><div class="sc-num">03</div><div class="sc-ico">🛥</div><h3 class="sc-t">Chef Privé à Domicile</h3><p class="sc-p">Bespoke in-home dining for discerning families, couples, and celebrities — from luxury yachts to alpine chalets and historic châteaux.</p><div class="sc-tag">Paris · Dubai · Monde</div></div>
-    <div class="sc"><div class="sc-num">04</div><div class="sc-ico">✦</div><h3 class="sc-t">Collaborations de Marques</h3><p class="sc-p">Curated culinary collaborations for luxury brands — merging exceptional gastronomy with seamless elegance for your most distinguished clientele.</p><div class="sc-tag">Sur mesure</div></div>
+<section class="sec0">
+  <div class="sh rv"><div class="lbl" data-fr="Explorer" data-en="Explore">Explorer</div><h2 class="T" data-fr="D&eacute;couvrez Notre Univers" data-en="Discover Our Universe">D&eacute;couvrez Notre Univers</h2></div>
+  <div class="hcards">
+    <div class="hcard rv" onclick="go('services')"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81061.jpg?v=1776884401" alt="La Guestation" loading="lazy"><div class="hcard-ov"><div class="hcard-tag" data-fr="Notre offre" data-en="Our offering">Notre offre</div><div class="hcard-ttl" data-fr="Services" data-en="Services">Services</div><button class="arw" data-fr="D&eacute;couvrir" data-en="Discover">D&eacute;couvrir</button></div></div>
+    <div class="hcard rv d1" onclick="go('experiences')"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/67PHOTO_LA_LIST.jpg?v=1776885704" alt="La Guestation" loading="lazy"><div class="hcard-ov"><div class="hcard-tag" data-fr="Portfolio" data-en="Portfolio">Portfolio</div><div class="hcard-ttl" data-fr="Exp&eacute;riences R&eacute;alis&eacute;es" data-en="Signature Experiences">Exp&eacute;riences R&eacute;alis&eacute;es</div><button class="arw" data-fr="Voir" data-en="View">Voir</button></div></div>
+    <div class="hcard rv d2" onclick="go('contact')"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/20241122_173846.jpg?v=1776883874" alt="La Guestation" loading="lazy"><div class="hcard-ov"><div class="hcard-tag" data-fr="R&eacute;servation" data-en="Book">R&eacute;servation</div><div class="hcard-ttl" data-fr="Planifier Votre Exp&eacute;rience" data-en="Plan Your Experience">Planifier Votre Exp&eacute;rience</div><button class="arw" data-fr="Nous contacter" data-en="Contact us">Nous contacter</button></div></div>
   </div>
 </section>
 
-<section class="sec">
-  <div class="exp-w">
-    <div>
-      <div class="ey rv">06 — L'Expérience</div>
-      <h2 class="h2 rv">L'art de recevoir <em>autrement</em></h2>
-      <div class="gr rv"></div>
-      <p class="bt rv">Chaque expérience La Guestation est une symphonie soigneusement orchestrée — depuis les ingrédients sourcés aux marchés jusqu'au dressage Michelin.</p>
-      <div style="margin-top:30px">
-        <div class="pillar rv"><div class="pn">01</div><div><div class="pt">Discrétion & Élégance</div><p class="pp">Un service irréprochable et d'une discrétion absolue.</p></div></div>
-        <div class="pillar rv"><div class="pn">02</div><div><div class="pt">Ingrédients Sourcés</div><p class="pp">Les meilleurs produits de saison, chaque matin aux marchés.</p></div></div>
-        <div class="pillar rv"><div class="pn">03</div><div><div class="pt">Dressage Michelin</div><p class="pp">Chaque assiette est une œuvre pensée pour tous les sens.</p></div></div>
-        <div class="pillar rv"><div class="pn">04</div><div><div class="pt">Fine Dining à Domicile</div><p class="pp">Votre résidence, yacht ou villa — cadre d'une expérience unique.</p></div></div>
-        <div class="pillar rv"><div class="pn">05</div><div><div class="pt">Vins & Champagnes Premium</div><p class="pp">Sélection de grands vins accordée à chaque course.</p></div></div>
-      </div>
-      <div style="margin-top:36px"><a href="#" onclick="go('experience')" class="btn btn-d rv">Voir l'expérience</a></div>
-    </div>
-    <div class="exp-gal rv-r">
-      <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo49.jpg?v=1775154816" alt="">
-      <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo39.jpg?v=1775154816" alt="">
-      <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo53.jpg?v=1775154819" alt="">
-      <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo45.jpg?v=1775154816" alt="">
-    </div>
+<!-- VIDEO SECTION HOME -->
+<section class="sec0">
+  <div class="sh rv"><div class="lbl" data-fr="En Mouvement" data-en="In Motion">En Mouvement</div><h2 class="T" data-fr="Nos Cr&eacute;ations en Vid&eacute;o" data-en="Our Creations in Video">Nos Cr&eacute;ations en Vid&eacute;o</h2></div>
+  <div class="vid-section">
+    <div class="vid-item rv"><video autoplay muted loop playsinline src="https://cdn.shopify.com/videos/c/o/v/9195b0d3c5a743a684ad5505d3107d90.mp4"></video><div class="vid-item-ov"><div class="vid-item-lbl">Chef Wii en action</div></div></div>
+    <div class="vid-item rv d1"><video autoplay muted loop playsinline src="https://cdn.shopify.com/videos/c/o/v/7b35461aa0d84ac298cd1b96ef04d30a.mp4"></video><div class="vid-item-ov"><div class="vid-item-lbl">Dressage signature</div></div></div>
+    <div class="vid-item rv d2"><video autoplay muted loop playsinline src="https://cdn.shopify.com/videos/c/o/v/114d13a100c94656bb46b51ecaa4f6dd.mp4"></video><div class="vid-item-ov"><div class="vid-item-lbl">L&apos;art de la table</div></div></div>
   </div>
 </section>
 
-<section class="sec mn-bg">
-  <div style="max-width:1320px;margin:0 auto;text-align:center">
-    <div class="ey rv" style="justify-content:center">09 — Nos Signatures</div>
-    <h2 class="h2 rv">Our Signature <em>Menus</em></h2>
-  </div>
-  <div class="mn-grid rv">
-    <div class="mc"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo52.jpg?v=1775154816" alt=""><div class="mc-veil"></div><div class="mc-body"><div class="mc-t">Modern French Gastronomy</div><div class="mc-s">Menu Signature</div></div></div>
-    <div class="mc"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo31.jpg?v=1775154817" alt=""><div class="mc-veil"></div><div class="mc-body"><div class="mc-t">Fusion Pairings & Premium Wines</div><div class="mc-s">Sélection Sommelière</div></div></div>
-    <div class="mc"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo24.jpg?v=1775154818" alt=""><div class="mc-veil"></div><div class="mc-body"><div class="mc-t">A Haute Cuisine</div><div class="mc-s">Expérience complète</div></div></div>
-  </div>
-  <div style="text-align:center;margin-top:44px" class="rv"><a href="#" onclick="go('experience')" class="btn btn-b">Découvrir les menus</a></div>
-</section>
+<div id="ig-home"></div>
+<div id="ft-home"></div>
+</div>
 
-<section class="cta-sec">
-  <div class="cta-bg"></div>
-  <div style="font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;position:relative" class="rv">11 — Réservation</div>
-  <h2 class="cta-t rv">Réservez votre<br><em>expérience</em></h2>
-  <p class="cta-s rv">Pour des dîners privés, événements corporate ou expériences sur mesure à Paris et Dubai — créons ensemble votre moment unique.</p>
-  <div class="cta-btns rv">
-    <a href="#" onclick="go('contact')" class="btn btn-d">Réserver maintenant</a>
-    <a href="#" onclick="go('contact')" class="btn btn-b">Nous contacter</a>
-  </div>
-</section>
-</div><!-- /home -->
-
-
-<!-- ══ HISTOIRE ══ -->
+<!-- ==================== NOTRE HISTOIRE ==================== -->
 <div id="page-histoire" class="page">
-<div class="ph"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu8.jpg?v=1775154591" alt=""><div class="ph-in"><div class="ph-ey">Notre Histoire</div><h1 class="ph-t">L'<em>Histoire</em></h1></div></div>
-<section class="sec" style="text-align:center">
-  <div class="rv" style="max-width:680px;margin:0 auto">
-    <div class="ey" style="justify-content:center">Une vocation</div>
-    <h2 class="h2">Née à <em>15 ans</em></h2>
-    <div class="gr" style="margin:24px auto"></div>
-    <p class="bt" style="margin:0 auto;max-width:560px">Chef Wii est né dans la province de Bataan, aux Philippines. Son rêve de devenir chef a commencé à 15 ans — une passion qui l'a conduit jusqu'aux tables les plus prestigieuses du monde.</p>
+<section class="ph"><div class="ph-bg" id="pbg-h"></div><div class="ph-ov"></div>
+<div class="ph-c"><div class="lbl" data-fr="Qui Sommes-Nous" data-en="Who We Are">Qui Sommes-Nous</div><h1 class="T" data-fr="Notre Histoire" data-en="Our Story">Notre Histoire</h1></div>
+</section>
+
+<section class="sec">
+  <div class="promise-grid">
+    <div class="rv fx">
+      <div class="lbl" data-fr="La Vision" data-en="The Vision">La Vision</div><div class="hl"></div>
+      <h2 class="T" data-fr="L&apos;Homme Derri&egrave;re l&apos;Exp&eacute;rience" data-en="The Man Behind the Experience">L&apos;Homme Derri&egrave;re l&apos;Exp&eacute;rience</h2><br>
+      <p class="txt" data-fr="Chef Wii (Louie) est un visionnaire culinaire n&eacute; dans la province de Bataan aux Philippines. &Agrave; 15 ans, il vendait des plats aux c&ocirc;t&eacute;s de sa m&egrave;re pour financer ses &eacute;tudes, nourrissant un r&ecirc;ve qui mettrait 25 ans &agrave; se r&eacute;aliser pleinement." data-en="Chef Wii (Louie) is a culinary visionary born in the province of Bataan, Philippines. At 15, he sold homemade dishes alongside his mother to fund his studies, nurturing a dream that took 25 years to fully realize.">Chef Wii (Louie) est un visionnaire culinaire n&eacute; dans la province de Bataan aux Philippines. &Agrave; 15 ans, il vendait des plats aux c&ocirc;t&eacute;s de sa m&egrave;re pour financer ses &eacute;tudes, nourrissant un r&ecirc;ve qui mettrait 25 ans &agrave; se r&eacute;aliser pleinement.</p><br>
+      <p class="txt" data-fr="Dipl&ocirc;m&eacute; du Cordon Bleu Paris et expert en commerce international, Chef Wii fusionne les techniques fran&ccedil;aises classiques avec une touche r&eacute;solument moderne. Des salons parisiens aux d&icirc;ners au coucher du soleil &agrave; Duba&iuml;, chaque menu est un r&eacute;cit." data-en="A Le Cordon Bleu Paris alumnus and International Business Expert, Chef Wii fuses classic French techniques with a resolutely modern touch. From Parisian salons to sunset dinners in Dubai, each menu is a narrative.">Dipl&ocirc;m&eacute; du Cordon Bleu Paris et expert en commerce international, Chef Wii fusionne les techniques fran&ccedil;aises classiques avec une touche r&eacute;solument moderne. Des salons parisiens aux d&icirc;ners au coucher du soleil &agrave; Duba&iuml;, chaque menu est un r&eacute;cit.</p>
+    </div>
+    <div class="pimg rv fr"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu7_6e6adafd-e665-4396-8188-725cc7bab6e7.jpg?v=1776884434" alt="La Guestation" loading="lazy"></div>
   </div>
 </section>
-<section style="padding:0 60px 90px" class="rv">
-  <div class="tl-w">
-    <div class="tli"><div class="tl-l"><div class="tl-yr">15</div></div><div class="tl-m"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-r"><div class="tl-t">La Vocation</div><p class="tl-p">Né à Bataan, Philippines, Chef Wii découvre sa passion pour la gastronomie à 15 ans — un rêve qui devient une quête d'excellence à travers le monde.</p></div></div>
-    <div class="tli"><div class="tl-l"><div class="tl-yr" style="font-size:20px;color:var(--gold)">Cordon<br>Bleu</div></div><div class="tl-m"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-r"><div class="tl-t">Le Cordon Bleu Paris</div><p class="tl-p">Chef Wii intègre l'une des plus grandes institutions culinaires au monde. Il maîtrise les techniques classiques françaises et fonde La Guestation avec deux confrères Alumni.</p></div></div>
-    <div class="tli"><div class="tl-l"><div class="tl-yr">Paris</div></div><div class="tl-m"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-r"><div class="tl-t">Les Tables Parisiennes</div><p class="tl-p">Installé dans un élégant appartement Haussmannien du 7ème arrondissement, Chef Wii reçoit une clientèle de célébrités et de fins gourmets pour des dîners privés d'exception.</p></div></div>
-    <div class="tli"><div class="tl-l"><div class="tl-yr">Dubai</div></div><div class="tl-m"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-r"><div class="tl-t">L'Expansion Dubai</div><p class="tl-p">La réputation de La Guestation franchit les frontières. Chef Wii s'établit saisonnièrement à Dubai, apportant l'essence de la gastronomie française moderne dans la cité dorée du Golfe.</p></div></div>
-    <div class="tli"><div class="tl-l"><div class="tl-yr" style="font-size:18px">Aujourd'hui</div></div><div class="tl-m"><div class="tl-dot"></div></div><div class="tl-r"><div class="tl-t">La Guestation</div><p class="tl-p">Une maison de gastronomie privée reconnue internationalement — expériences sur mesure d'une exigence Michelin à Paris, Dubai, et dans les résidences les plus exclusives du monde.</p></div></div>
+
+<!-- CORDON BLEU PHOTOS GRID -->
+<section class="sec0">
+  <div class="sh rv"><div class="lbl" data-fr="Formation" data-en="Training">Formation</div><h2 class="T" data-fr="Le Cordon Bleu Paris" data-en="Le Cordon Bleu Paris">Le Cordon Bleu Paris</h2></div>
+  <div class="mosaic">
+    <div class="mos-item mw rv"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu5_8ef312dd-d294-4130-8e5b-dfc3444678f1.jpg?v=1776884433" alt="La Guestation" loading="lazy"></div>
+    <div class="mos-item m1 rv d1"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu3_6458137c-062b-425c-87a0-f303440d8016.jpg?v=1776884433" alt="La Guestation" loading="lazy"></div>
+    <div class="mos-item m1 rv d2"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu8_8cd56bd5-d93a-422a-a320-b0a09d239195.jpg?v=1776884433" alt="La Guestation" loading="lazy"></div>
+    <div class="mos-item m1 rv d1"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu7_6e6adafd-e665-4396-8188-725cc7bab6e7.jpg?v=1776884434" alt="La Guestation" loading="lazy"></div>
+    <div class="mos-item mw rv d2"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/DSC07364-Avec_accentuation-Bruit_a42d27bf-a1f9-43e5-9b5d-f06f6268e322.jpg?v=1776884492" alt="La Guestation" loading="lazy"></div>
+    <div class="mos-item m1 rv d3"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/20241122_173855.jpg?v=1776883874" alt="La Guestation" loading="lazy"></div>
   </div>
 </section>
-<section style="background:var(--off);padding:70px 60px">
-  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px" class="rv">
-    <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu9.jpg?v=1775154593" style="width:100%;aspect-ratio:3/4;object-fit:cover" alt="">
-    <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo40.jpg?v=1775154815" style="width:100%;aspect-ratio:3/4;object-fit:cover;margin-top:36px" alt="">
-    <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo35.jpg?v=1775154814" style="width:100%;aspect-ratio:3/4;object-fit:cover" alt="">
+
+<div class="csplit">
+  <div class="cimg rv"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81148.jpg?v=1776884402" alt="La Guestation" loading="lazy"></div>
+  <div class="ctxt rv d2">
+    <div class="lbl" data-fr="Chef Wii (Louie)" data-en="Chef Wii (Louie)">Chef Wii (Louie)</div><div class="hl"></div>
+    <h2 class="T" style="font-size:2rem;" data-fr="&laquo;&nbsp;Je ne cuisine pas simplement&nbsp;&mdash;&nbsp;je cr&eacute;e des exp&eacute;riences&nbsp;&raquo;" data-en="&laquo;&nbsp;I don&apos;t simply cook&nbsp;&mdash;&nbsp;I curate experiences&nbsp;&raquo;">&laquo;&nbsp;Je ne cuisine pas simplement&nbsp;&mdash;&nbsp;je cr&eacute;e des exp&eacute;riences&nbsp;&raquo;</h2><br>
+    <p class="txt" style="color:rgba(245,240,232,.85);" data-fr="N&eacute; aux Philippines, form&eacute; &agrave; Paris, op&eacute;rant de la C&ocirc;te d&apos;Azur &agrave; Duba&iuml; &mdash; Chef Wii incarne la rencontre entre l&apos;h&eacute;ritage culinaire fran&ccedil;ais et une sensibilit&eacute; gastronomique mondiale unique." data-en="Born in the Philippines, trained in Paris, operating from the French Riviera to Dubai &mdash; Chef Wii embodies the meeting of French culinary heritage and a unique global gastronomic sensibility.">N&eacute; aux Philippines, form&eacute; &agrave; Paris, op&eacute;rant de la C&ocirc;te d&apos;Azur &agrave; Duba&iuml; &mdash; Chef Wii incarne la rencontre entre l&apos;h&eacute;ritage culinaire fran&ccedil;ais et une sensibilit&eacute; gastronomique mondiale unique.</p>
   </div>
-</section>
 </div>
 
-
-<!-- ══ EXPÉRIENCE ══ -->
-<div id="page-experience" class="page">
-<div class="ph"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo36.jpg?v=1775154815" alt=""><div class="ph-in"><div class="ph-ey">L'Expérience</div><h1 class="ph-t">L'<em>Expérience</em></h1></div></div>
 <section class="sec">
-  <div class="exp-w">
-    <div>
-      <div class="ey rv">Ce que nous offrons</div>
-      <h2 class="h2 rv">L'art de recevoir <em>autrement</em></h2>
-      <div class="gr rv"></div>
-      <p class="bt rv">Chaque expérience La Guestation est une symphonie soigneusement orchestrée — depuis les ingrédients sourcés aux marchés jusqu'au dressage Michelin, en passant par un service d'une discrétion absolue.</p>
-      <div style="margin-top:28px">
-        <div class="pillar rv"><div class="pn">01</div><div><div class="pt">Discrétion & Élégance</div><p class="pp">Un service irréprochable et d'une discrétion totale.</p></div></div>
-        <div class="pillar rv"><div class="pn">02</div><div><div class="pt">Ingrédients Sourcés au Marché</div><p class="pp">Chaque matin, les meilleurs produits de saison chez les artisans locaux.</p></div></div>
-        <div class="pillar rv"><div class="pn">03</div><div><div class="pt">Dressage Michelin</div><p class="pp">Chaque assiette est une œuvre pensée pour éveiller tous les sens.</p></div></div>
-        <div class="pillar rv"><div class="pn">04</div><div><div class="pt">Fine Dining à Domicile</div><p class="pp">Votre résidence, yacht, chalet ou villa devient le cadre d'une expérience unique.</p></div></div>
-        <div class="pillar rv"><div class="pn">05</div><div><div class="pt">Vins & Champagnes Premium</div><p class="pp">Sélection de grands vins et champagnes accordée avec précision à chaque course.</p></div></div>
-      </div>
-    </div>
-    <div class="exp-gal rv-r">
-      <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo47.jpg?v=1775154812" alt="">
-      <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo20.jpg?v=1775154809" alt="">
-      <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo8.jpg?v=1775154805" alt="">
-      <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo56.jpg?v=1775154804" alt="">
-    </div>
+  <div class="sh rv"><div class="lbl" data-fr="Parcours" data-en="Journey">Parcours</div><h2 class="T" data-fr="La Route vers l&apos;Excellence" data-en="The Road to Excellence">La Route vers l&apos;Excellence</h2></div>
+  <div class="tl">
+    <div class="tli rv"><div class="tly">Bataan</div><div class="tldot"></div><div><div class="tlt" data-fr="Les Origines" data-en="The Origins">Les Origines</div><p class="tltx" data-fr="Dans la province de Bataan, le jeune Louie commence &agrave; cuisiner aux c&ocirc;t&eacute;s de sa m&egrave;re. Une passion na&icirc;t, discr&egrave;te mais d&eacute;termin&eacute;e, qui guidera toute sa vie." data-en="In Bataan, young Louie begins cooking alongside his mother. A quiet but determined passion is born that will guide his entire life.">Dans la province de Bataan, le jeune Louie commence &agrave; cuisiner aux c&ocirc;t&eacute;s de sa m&egrave;re. Une passion na&icirc;t, discr&egrave;te mais d&eacute;termin&eacute;e.</p></div></div>
+    <div class="tli rv d1"><div class="tly">Paris</div><div class="tldot"></div><div><div class="tlt">Le Cordon Bleu Paris</div><p class="tltx" data-fr="Louie rejoint le prestigieux Cordon Bleu &agrave; Paris. Il ma&icirc;trise les techniques fran&ccedil;aises classiques tout en d&eacute;veloppant sa propre signature culinaire, m&ecirc;lant tradition et modernit&eacute;." data-en="Louie joins the prestigious Le Cordon Bleu in Paris. He masters classic French techniques while developing his own culinary signature, blending tradition and modernity.">Louie rejoint le prestigieux Cordon Bleu &agrave; Paris. Il ma&icirc;trise les techniques fran&ccedil;aises classiques tout en d&eacute;veloppant sa propre signature culinaire.</p></div></div>
+    <div class="tli rv d2"><div class="tly">2020</div><div class="tldot"></div><div><div class="tlt" data-fr="Naissance de La Guestation" data-en="Birth of La Guestation">Naissance de La Guestation</div><p class="tltx" data-fr="La Guestation voit le jour &agrave; Paris. Chef Wii fonde son studio culinaire pour cr&eacute;er des exp&eacute;riences gastronomiques sur mesure pour une client&egrave;le d&apos;exception." data-en="La Guestation is born in Paris. Chef Wii founds his culinary studio to create tailor-made gastronomic experiences for an exceptional clientele.">La Guestation voit le jour &agrave; Paris. Chef Wii fonde son studio culinaire pour cr&eacute;er des exp&eacute;riences gastronomiques sur mesure.</p></div></div>
+    <div class="tli rv d3"><div class="tly">2022</div><div class="tldot"></div><div><div class="tlt">Paris Fashion Week</div><p class="tltx" data-fr="La Guestation s&apos;impose dans le monde de la mode et du luxe parisien. Chef Wii cr&eacute;e des d&icirc;ners exclusifs pour la Paris Fashion Week, &eacute;tablissant sa r&eacute;putation au sein des cercles les plus &eacute;litistes." data-en="La Guestation establishes itself in Parisian fashion and luxury. Chef Wii creates exclusive dinners for Paris Fashion Week, cementing his reputation in the most elitist circles.">La Guestation s&apos;impose dans le monde de la mode et du luxe parisien. Chef Wii cr&eacute;e des d&icirc;ners exclusifs pour la Paris Fashion Week.</p></div></div>
+    <div class="tli rv d4"><div class="tly">2023</div><div class="tldot"></div><div><div class="tlt" data-fr="25th Hospitality Awards &mdash; InterContinental Paris" data-en="25th Hospitality Awards &mdash; InterContinental Paris">25th Hospitality Awards &mdash; InterContinental Paris</div><p class="tltx" data-fr="Chef Wii orchestre la r&eacute;ception gastronomique des 25&sup1; Hospitality Awards &agrave; l&apos;InterContinental Paris Le Grand, r&eacute;unissant 200+ leaders de l&apos;h&ocirc;tellerie mondiale." data-en="Chef Wii orchestrates the 25th Hospitality Awards reception at the InterContinental Paris Le Grand, gathering 200+ leaders of world hospitality.">Chef Wii orchestre la r&eacute;ception gastronomique des 25e Hospitality Awards &agrave; l&apos;InterContinental Paris Le Grand &mdash; 200+ leaders de l&apos;h&ocirc;tellerie mondiale.</p></div></div>
+    <div class="tli rv d5"><div class="tly">2024+</div><div class="tldot"></div><div><div class="tlt">Paris &middot; Cannes &middot; Bordeaux &middot; Dubai</div><p class="tltx" data-fr="La Guestation s&apos;&eacute;tend sur quatre villes. Des collaborations avec Grandiose Paris et Sturia Caviar aux soir&eacute;es La Liste, la demande en mariage avec vue sur la Tour Eiffel aux ch&acirc;teaux bordelais." data-en="La Guestation expands to four cities. From collaborations with Grandiose Paris and Sturia Caviar to La Liste galas, Eiffel Tower engagement proposals to Bordeaux châteaux.">La Guestation s&apos;&eacute;tend sur quatre villes. Des collaborations avec Grandiose Paris et Sturia Caviar aux soir&eacute;es La Liste, aux ch&acirc;teaux bordelais.</p></div></div>
   </div>
 </section>
-<section class="sec mn-bg" style="padding-top:72px">
-  <div style="max-width:1320px;margin:0 auto">
-    <div class="ey rv">Nos Menus Signature</div>
-    <h2 class="h2 rv">Nos <em>créations</em></h2>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:46px;border:1px solid var(--border)" class="rv">
-      <div style="background:#fff;padding:44px 32px"><div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);margin-bottom:14px">Modern French<br>Gastronomy</div><div class="gr"></div><p style="font-size:12px;color:var(--soft);line-height:1.9">Une réinterprétation moderne des classiques français — chaque plat rend hommage au terroir tout en repoussant les limites de la gastronomie contemporaine.</p></div>
-      <div style="background:var(--off);padding:44px 32px;margin-top:28px"><div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);margin-bottom:14px">Fusion Pairings &<br>Premium Wines</div><div class="gr"></div><p style="font-size:12px;color:var(--soft);line-height:1.9">Des associations audacieuses entre gastronomie française et influences mondiales, sublimées par une sélection de grands vins et champagnes.</p></div>
-      <div style="background:#fff;padding:44px 32px"><div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);margin-bottom:14px">A Haute<br>Cuisine</div><div class="gr"></div><p style="font-size:12px;color:var(--soft);line-height:1.9">L'expérience complète — cinq services d'une précision absolue, pensés comme un voyage sensoriel inoubliable de la mise en bouche au mignardise.</p></div>
-    </div>
+
+<section class="sec0">
+  <div class="sh rv"><div class="lbl" data-fr="En Images" data-en="In Pictures">En Images</div><h2 class="T" data-fr="Moments Choisis" data-en="Selected Moments">Moments Choisis</h2></div>
+  <div class="mosaic" id="hist-mosaic"></div>
+</section>
+
+<section class="sec0">
+  <div class="sh rv"><div class="lbl" data-fr="Nos Valeurs" data-en="Our Values">Nos Valeurs</div><h2 class="T" data-fr="Ce Qui Nous D&eacute;finit" data-en="What Defines Us">Ce Qui Nous D&eacute;finit</h2></div>
+  <div class="vals">
+    <div class="val rv"><div class="val-n">01</div><div class="val-t" data-fr="Excellence" data-en="Excellence">Excellence</div><p class="val-x" data-fr="Chaque d&eacute;tail, chaque ingr&eacute;dient, chaque geste est pens&eacute; pour atteindre le plus haut niveau d&apos;excellence culinaire et de service." data-en="Every detail, every ingredient, every gesture is designed to achieve the highest level of culinary excellence and service.">Chaque d&eacute;tail, chaque ingr&eacute;dient, chaque geste est pens&eacute; pour atteindre le plus haut niveau d&apos;excellence culinaire et de service.</p></div>
+    <div class="val rv d1"><div class="val-n">02</div><div class="val-t" data-fr="Sur Mesure" data-en="Bespoke">Sur Mesure</div><p class="val-x" data-fr="Aucune exp&eacute;rience ne ressemble &agrave; une autre. Chaque &eacute;v&eacute;nement est con&ccedil;u enti&egrave;rement selon la vision, le go&ucirc;t et les d&eacute;sirs du client." data-en="No experience resembles another. Every event is designed entirely according to the client's vision, taste and desires.">Aucune exp&eacute;rience ne ressemble &agrave; une autre. Chaque &eacute;v&eacute;nement est con&ccedil;u enti&egrave;rement selon la vision, le go&ucirc;t et les d&eacute;sirs du client.</p></div>
+    <div class="val rv d2"><div class="val-n">03</div><div class="val-t" data-fr="&Eacute;motion" data-en="Emotion">&Eacute;motion</div><p class="val-x" data-fr="Au-del&agrave; de la gastronomie, nous cr&eacute;ons des m&eacute;moires. Des moments qui touchent, qui &eacute;meuvent, qui restent grav&eacute;s &agrave; jamais." data-en="Beyond gastronomy, we create memories. Moments that touch, that move, that remain forever engraved.">Au-del&agrave; de la gastronomie, nous cr&eacute;ons des m&eacute;moires. Des moments qui touchent, qui &eacute;meuvent, qui restent grav&eacute;s &agrave; jamais.</p></div>
   </div>
 </section>
+
+<div id="ig-histoire"></div>
+<div id="ft-histoire"></div>
 </div>
 
+<!-- ==================== SERVICES ==================== -->
+<div id="page-services" class="page">
+<section class="ph"><div class="ph-bg" id="pbg-s" style="background-image:url('https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ80940.jpg?v=1776884399');"></div><div class="ph-ov"></div>
+<div class="ph-c"><div class="lbl" data-fr="Nos Offres" data-en="Our Offerings">Nos Offres</div><h1 class="T" data-fr="Services &amp; Exp&eacute;riences" data-en="Services &amp; Experiences">Services &amp; Exp&eacute;riences</h1></div>
+</section>
 
-<!-- ══ ENGAGEMENT ══ -->
-<div id="page-engagement" class="page">
-<div class="ph"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo8.jpg?v=1775154805" alt=""><div class="ph-in"><div class="ph-ey">Notre Engagement</div><h1 class="ph-t">L'<em>Engagement</em></h1></div></div>
 <section class="sec">
-  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center">
-    <div class="rv-l">
-      <div class="ey">Notre Philosophie</div>
-      <h2 class="h2">Une cuisine<br>avec <em>âme</em></h2>
-      <div class="gr"></div>
-      <p class="bt">Chef Wii ne cuisine pas pour remplir des assiettes — il crée des instants. Chaque dîner est une déclaration d'amour adressée aux sens, pensée pour ceux qui ne dînent pas seulement pour se nourrir, mais pour ressentir.</p>
-      <br><p class="bt">Notre engagement repose sur trois piliers : la qualité absolue des produits, l'excellence de l'exécution, et la personnalisation totale de chaque expérience.</p>
-    </div>
-    <div class="rv-r"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo56.jpg?v=1775154804" style="width:100%;aspect-ratio:4/5;object-fit:cover" alt=""></div>
+  <div class="sh rv"><div class="lbl" data-fr="Ce Que Nous Faisons" data-en="What We Do">Ce Que Nous Faisons</div><h2 class="T" data-fr="Exp&eacute;riences Culinaires Sur Mesure" data-en="Bespoke Culinary Experiences">Exp&eacute;riences Culinaires Sur Mesure</h2></div>
+  <div class="svc-grid">
+    <div class="svc rv"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo39.jpg?v=1775154816" alt="La Guestation" loading="lazy"><div class="svc-ov"><div class="svc-ico">&#10022;</div><div class="svc-ttl" data-fr="D&icirc;ner Priv&eacute; Sur Mesure" data-en="Bespoke Private Dining">D&icirc;ner Priv&eacute; Sur Mesure</div><p class="svc-d" data-fr="Des rassemblements intimes aux exp&eacute;riences enti&egrave;rement personnalis&eacute;es, en r&eacute;sidences priv&eacute;es, ch&acirc;teaux, manoirs, yachts et lieux de prestige." data-en="From intimate gatherings to fully bespoke experiences in private residences, châteaux, mansions, yachts and luxury venues.">Des rassemblements intimes aux exp&eacute;riences enti&egrave;rement personnalis&eacute;es, en r&eacute;sidences priv&eacute;es, ch&acirc;teaux, manoirs, yachts et lieux de prestige.</p></div></div>
+    <div class="svc rv d1"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo53.jpg?v=1775154819" alt="La Guestation" loading="lazy"><div class="svc-ov"><div class="svc-ico">&#10022;</div><div class="svc-ttl" data-fr="C&eacute;l&eacute;brations &amp; Corporate" data-en="Celebrations &amp; Corporate">C&eacute;l&eacute;brations &amp; Corporate</div><p class="svc-d" data-fr="Anniversaires de prestige, soir&eacute;es corporate et &eacute;v&eacute;nements exclusifs orchestr&eacute;s avec une attention m&eacute;ticuleuse au moindre d&eacute;tail." data-en="High-profile birthdays, corporate events and exclusive soirées orchestrated with meticulous attention to every detail.">Anniversaires de prestige, soir&eacute;es corporate et &eacute;v&eacute;nements exclusifs orchestr&eacute;s avec une attention m&eacute;ticuleuse au moindre d&eacute;tail.</p></div></div>
+    <div class="svc rv d2"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo45.jpg?v=1775154816" alt="La Guestation" loading="lazy"><div class="svc-ov"><div class="svc-ico">&#10022;</div><div class="svc-ttl" data-fr="C&eacute;l&eacute;brations Romantiques" data-en="Romantic Celebrations">C&eacute;l&eacute;brations Romantiques</div><p class="svc-d" data-fr="Fian&ccedil;ailles, demandes en mariage et c&eacute;l&eacute;brations priv&eacute;es con&ccedil;ues pour cr&eacute;er des souvenirs imp&eacute;rissables." data-en="Engagements, proposals and private celebrations crafted to create unforgettable memories.">Fian&ccedil;ailles, demandes en mariage et c&eacute;l&eacute;brations priv&eacute;es con&ccedil;ues pour cr&eacute;er des souvenirs imp&eacute;rissables.</p></div></div>
+    <div class="svc rv"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo52.jpg?v=1775154816" alt="La Guestation" loading="lazy"><div class="svc-ov"><div class="svc-ico">&#10022;</div><div class="svc-ttl" data-fr="Collaborations Luxe" data-en="Luxury Collaborations">Collaborations Luxe</div><p class="svc-d" data-fr="Exp&eacute;riences immersives int&eacute;grant musique live, art floral et art de la table sur mesure pour une atmosph&egrave;re totalement unique." data-en="Immersive experiences integrating live music, floral artistry and bespoke table settings for a totally unique atmosphere.">Exp&eacute;riences immersives int&eacute;grant musique live, art floral et art de la table sur mesure pour une atmosph&egrave;re totalement unique.</p></div></div>
+    <div class="svc rv d1"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo31.jpg?v=1775154817" alt="La Guestation" loading="lazy"><div class="svc-ov"><div class="svc-ico">&#10022;</div><div class="svc-ttl" data-fr="Menus &amp; Accords Vins" data-en="Menus &amp; Wine Pairing">Menus &amp; Accords Vins</div><p class="svc-d" data-fr="Cr&eacute;ations culinaires personnalis&eacute;es sublim&eacute;es par une s&eacute;lection de vins d&apos;exception pour une exp&eacute;rience &eacute;lev&eacute;e et harmonieuse." data-en="Personalized culinary creations matched with fine wines for a seamless, elevated experience.">Cr&eacute;ations culinaires personnalis&eacute;es sublim&eacute;es par une s&eacute;lection de vins d&apos;exception pour une exp&eacute;rience &eacute;lev&eacute;e et harmonieuse.</p></div></div>
+    <div class="svc rv d2"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo24.jpg?v=1775154818" alt="La Guestation" loading="lazy"><div class="svc-ov"><div class="svc-ico">&#10022;</div><div class="svc-ttl" data-fr="Sourcing d&apos;Ingr&eacute;dients" data-en="Ingredient Sourcing">Sourcing d&apos;Ingr&eacute;dients</div><p class="svc-d" data-fr="D&eacute;lices rares, artisanaux et de saison s&eacute;lectionn&eacute;s &agrave; la main &mdash; caviar, truffe, wagyu &mdash; pour une saveur et un raffinement irr&eacute;prochables." data-en="Rare, artisanal and seasonal delicacies hand-selected &mdash; caviar, truffle, wagyu &mdash; for impeccable flavor and refinement.">D&eacute;lices rares, artisanaux et de saison s&eacute;lectionn&eacute;s &agrave; la main &mdash; caviar, truffe, wagyu &mdash; pour une saveur et un raffinement irr&eacute;prochables.</p></div></div>
   </div>
 </section>
-<section class="sec sv-bg">
-  <div style="max-width:1320px;margin:0 auto">
-    <div class="ey rv">Nos Valeurs</div>
-    <h2 class="h2 rv">Ce qui nous <em>définit</em></h2>
-    <div class="eng-g">
-      <div class="ec rv"><div class="ec-ico">🌿</div><h3 class="ec-t">Produits de Saison</h3><p class="ec-p">Chaque matin aux marchés, nous sélectionnons les meilleurs produits du moment — fraîcheur absolue garantie.</p></div>
-      <div class="ec rv"><div class="ec-ico">⭐</div><h3 class="ec-t">Précision Michelin</h3><p class="ec-p">Formés au Cordon Bleu, nous appliquons les standards de l'excellence gastronomique sans compromis.</p></div>
-      <div class="ec rv"><div class="ec-ico">✦</div><h3 class="ec-t">Sur Mesure Total</h3><p class="ec-p">Aucun dîner ne ressemble à un autre. Chaque expérience est créée spécifiquement pour vous.</p></div>
-      <div class="ec rv"><div class="ec-ico">🔒</div><h3 class="ec-t">Discrétion Absolue</h3><p class="ec-p">Un service invisible et irréprochable. La confidentialité de nos clients est une valeur fondamentale.</p></div>
-      <div class="ec rv"><div class="ec-ico">🍾</div><h3 class="ec-t">Sélection Sommelière</h3><p class="ec-p">Chaque menu est sublimé par une sélection de vins et champagnes de prestige, accordée avec rigueur.</p></div>
-      <div class="ec rv"><div class="ec-ico">🌍</div><h3 class="ec-t">Présence Internationale</h3><p class="ec-p">Paris, Dubai, et au-delà — nous nous déplaçons dans les résidences et villas les plus exclusives du monde.</p></div>
-    </div>
+
+<div class="wine">
+  <div class="lbl rv" data-fr="Partenaires Exclusifs" data-en="Exclusive Partners">Partenaires Exclusifs</div>
+  <h2 class="T rv" data-fr="Champagne &amp; Vins d&apos;Exception" data-en="Champagne &amp; Fine Wines">Champagne &amp; Vins d&apos;Exception</h2>
+  <div class="wps">
+    <div class="wp rv"><div class="wp-n">Ch&acirc;teau d&apos;Yquem</div><div class="wp-s">Sauternes</div></div>
+    <div class="wdv rv d1"></div>
+    <div class="wp rv d1"><div class="wp-n">G&eacute;ricot</div><div class="wp-s">Bordeaux &mdash; depuis 1947</div></div>
+    <div class="wdv rv d2"></div>
+    <div class="wp rv d2"><div class="wp-n">Ch&acirc;teau Dassault</div><div class="wp-s">Grand Cru Class&eacute; Saint-&Eacute;milion</div></div>
+    <div class="wdv rv d3"></div>
+    <div class="wp rv d3"><div class="wp-n">Tannvils</div><div class="wp-s">Fine Wine Selection</div></div>
   </div>
-</section>
-<section class="sec">
-  <div style="max-width:1320px;margin:0 auto" class="rv">
-    <div class="ey">10 — Clientèle & Collaborations</div>
-    <h2 class="h2">Une clientèle d'<em>exception</em></h2>
-    <div class="gr"></div>
-    <p class="bt">La Guestation est honorée de servir les plus grands noms de la scène internationale — célébrités, dirigeants, grandes familles et maisons de luxe — avec la même exigence absolue et la discrétion qui nous caractérisent.</p>
-    <div class="ctags">
-      <div class="ctag">Célébrités</div><div class="ctag">Dirigeants d'entreprise</div><div class="ctag">Familles UHNW</div><div class="ctag">Maisons de Luxe</div><div class="ctag">Yachts Privés</div><div class="ctag">Châteaux & Villas</div><div class="ctag">Événements Corporate</div><div class="ctag">Activations de Marques</div><div class="ctag">Hôtels de Luxe</div><div class="ctag">Chalets Alpins</div>
-    </div>
-  </div>
-</section>
 </div>
 
+<!-- Strip photos -->
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px;"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo40.jpg?v=1775154815" alt="La Guestation" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo21.jpg?v=1775154814" alt="La Guestation" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo25.jpg?v=1775154814" alt="La Guestation" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo36.jpg?v=1775154815" alt="La Guestation" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo48.jpg?v=1775154814" alt="La Guestation" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;"></div>
+<div id="ig-services"></div>
+<div id="ft-services"></div>
+</div>
 
-<!-- ══ GALERIE ══ -->
+<!-- ==================== EXPERIENCES ==================== -->
+<div id="page-experiences" class="page">
+<section class="ph"><div class="ph-bg" id="pbg-e" style="background-image:url('https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81028.jpg?v=1776884396');"></div><div class="ph-ov"></div>
+<div class="ph-c"><div class="lbl" data-fr="Portfolio" data-en="Portfolio">Portfolio</div><h1 class="T" data-fr="Exp&eacute;riences R&eacute;alis&eacute;es" data-en="Signature Experiences Delivered">Exp&eacute;riences R&eacute;alis&eacute;es</h1></div>
+</section>
+
+<section class="sec">
+  <div class="sh rv">
+    <div class="lbl">25th Hospitality Awards &mdash; InterContinental Paris Le Grand</div>
+    <h2 class="T" data-fr="Un Soir de Prestige" data-en="An Evening of Prestige">Un Soir de Prestige</h2>
+    <p class="txt" style="max-width:620px;margin:16px auto 0" data-fr="Chef Wii orchestrait la r&eacute;ception gastronomique des 25e Hospitality Awards &agrave; l&apos;InterContinental Paris Le Grand &mdash; 200+ leaders de l&apos;h&ocirc;tellerie mondiale." data-en="Chef Wii orchestrated the 25th Hospitality Awards reception at the InterContinental Paris Le Grand &mdash; 200+ world hospitality leaders.">Chef Wii orchestrait la r&eacute;ception gastronomique des 25e Hospitality Awards &agrave; l&apos;InterContinental Paris Le Grand &mdash; 200+ leaders de l&apos;h&ocirc;tellerie mondiale.</p>
+  </div>
+  <div class="emsnry" id="exp-awards"></div>
+</section>
+
+<section class="sec0">
+  <div class="sh rv"><div class="lbl" data-fr="Autres R&eacute;alisations" data-en="Other Achievements">Autres R&eacute;alisations</div><h2 class="T" data-fr="Chaque &Eacute;v&eacute;nement, une Histoire" data-en="Every Event, a Story">Chaque &Eacute;v&eacute;nement, une Histoire</h2></div>
+  <div class="emsnry" id="exp-other"></div>
+</section>
+
+<!-- VIDEO REEL SECTION -->
+<section class="sec" style="background:var(--nd);max-width:100%;padding:80px 48px;">
+  <div style="max-width:1440px;margin:0 auto;">
+    <div class="sh rv"><div class="lbl" data-fr="En Vid&eacute;o" data-en="On Video">En Vid&eacute;o</div><h2 class="T" data-fr="Nos Cr&eacute;ations" data-en="Our Creations">Nos Cr&eacute;ations</h2></div>
+    <div class="reels-g">
+      <div class="reel rv"><video autoplay muted loop playsinline src="https://cdn.shopify.com/videos/c/o/v/b544953adc444ac7a480afa8a8cdeb79.mp4"></video><div class="reel-pl"><a href="https://instagram.com/guestation" target="_blank" class="reel-btn">&#9654;</a><span class="reel-lbl">@guestation</span></div></div>
+      <div class="reel rv d1"><video autoplay muted loop playsinline src="https://cdn.shopify.com/videos/c/o/v/fe8f9c138d3c48c088ca4ddf3fb50a99.mp4"></video><div class="reel-pl"><a href="https://instagram.com/guestation" target="_blank" class="reel-btn">&#9654;</a><span class="reel-lbl">@guestation</span></div></div>
+      <div class="reel rv d2"><video autoplay muted loop playsinline src="https://cdn.shopify.com/videos/c/o/v/7b35461aa0d84ac298cd1b96ef04d30a.mp4"></video><div class="reel-pl"><a href="https://instagram.com/guestation" target="_blank" class="reel-btn">&#9654;</a><span class="reel-lbl">@guestation</span></div></div>
+      <div class="reel rv d3"><video autoplay muted loop playsinline src="https://cdn.shopify.com/videos/c/o/v/114d13a100c94656bb46b51ecaa4f6dd.mp4"></video><div class="reel-pl"><a href="https://instagram.com/guestation" target="_blank" class="reel-btn">&#9654;</a><span class="reel-lbl">@guestation</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sh rv"><div class="lbl" data-fr="T&eacute;moignages" data-en="Testimonials">T&eacute;moignages</div><h2 class="T" data-fr="Ce Que Disent Nos Clients" data-en="What Our Clients Say">Ce Que Disent Nos Clients</h2></div>
+  <div class="testi-g" id="tg"></div>
+</section>
+
+<div id="ig-exp"></div>
+<div id="ft-experiences"></div>
+</div>
+
+<!-- ==================== GALERIE ==================== -->
 <div id="page-galerie" class="page">
-<div class="ph"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo7.jpg?v=1775154783" alt=""><div class="ph-in"><div class="ph-ey">Galerie</div><h1 class="ph-t">La <em>Galerie</em></h1></div></div>
-<section class="sec" style="padding-bottom:36px"><div class="ey rv">Notre univers</div><h2 class="h2 rv">L'art du <em>goût</em></h2></section>
-<div class="gal-grid rv">
-  <div class="gi tall"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo26.jpg?v=1775154816" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo49.jpg?v=1775154816" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo39.jpg?v=1775154816" alt=""></div>
-  <div class="gi tall"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo53.jpg?v=1775154819" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo45.jpg?v=1775154816" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo52.jpg?v=1775154816" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo31.jpg?v=1775154817" alt=""></div>
-  <div class="gi tall"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo24.jpg?v=1775154818" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo40.jpg?v=1775154815" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo35.jpg?v=1775154814" alt=""></div>
-  <div class="gi wide"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo36.jpg?v=1775154815" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo47.jpg?v=1775154812" alt=""></div>
-  <div class="gi tall"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo20.jpg?v=1775154809" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo8.jpg?v=1775154805" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo56.jpg?v=1775154804" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo6.jpg?v=1775154802" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo18.jpg?v=1775154795" alt=""></div>
-  <div class="gi tall"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo10.jpg?v=1775154792" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo7.jpg?v=1775154783" alt=""></div>
-  <div class="gi"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo41.jpg?v=1775154751" alt=""></div>
-</div>
-<div style="height:80px"></div>
+<section class="ph"><div class="ph-bg" id="pbg-g" style="background-image:url('https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81560.jpg?v=1776884400');"></div><div class="ph-ov"></div>
+<div class="ph-c"><div class="lbl" data-fr="Toutes Nos Photos" data-en="All Our Photos">Toutes Nos Photos</div><h1 class="T" data-fr="Galerie" data-en="Gallery">Galerie</h1></div>
+</section>
+
+<section class="sec">
+  <div class="sh rv"><div class="lbl" data-fr="Hospitality Awards &amp; &Eacute;v&eacute;nements" data-en="Hospitality Awards &amp; Events">Hospitality Awards &amp; &Eacute;v&eacute;nements</div><h2 class="T" data-fr="Toutes les Photos" data-en="All Photos">Toutes les Photos</h2></div>
+  <div class="gal-g" id="gal-cdn"></div>
+</section>
+
+<div id="ig-gal"></div>
+<div id="ft-galerie"></div>
 </div>
 
-
-<!-- ══ CONTACT ══ -->
+<!-- ==================== CONTACT ==================== -->
 <div id="page-contact" class="page">
-<div class="ph"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo47.jpg?v=1775154812" alt=""><div class="ph-in"><div class="ph-ey">Réservation</div><h1 class="ph-t"><em>Réserver</em></h1></div></div>
-<section class="sec form-bg">
-  <div class="form-w">
-    <div class="rv-l">
-      <div class="ey">11 — Contact</div>
-      <h2 class="h2">Créons votre <em>expérience</em></h2>
-      <div class="gr"></div>
-      <p class="bt">Chaque expérience La Guestation est unique et conçue sur mesure. Contactez-nous pour discuter de votre projet à Paris ou Dubai.</p>
-      <div style="margin-top:36px;display:flex;flex-direction:column;gap:24px">
-        <div><div class="fi-lbl">Disponibilités Paris</div><div class="fi-val">Toute l'année · 7ème arrondissement</div></div>
-        <div><div class="fi-lbl">Disponibilités Dubai</div><div class="fi-val">Disponibilité saisonnière</div></div>
-        <div><div class="fi-lbl">Capacité</div><div class="fi-val">Jusqu'à 12 convives</div></div>
-        <div><div class="fi-lbl">Formation</div><div class="fi-val">Alumni Le Cordon Bleu Paris</div></div>
-        <div><div class="fi-lbl">Instagram</div><div class="fi-val"><a href="https://www.instagram.com/guestation/" target="_blank" style="color:var(--gold)">@guestation</a></div></div>
+<section class="ph"><div class="ph-bg" id="pbg-c" style="background-image:url('https://cdn.shopify.com/s/files/1/0929/3194/8888/files/20241122_173846.jpg?v=1776883874');"></div><div class="ph-ov"></div>
+<div class="ph-c"><div class="lbl" data-fr="Nous Contacter" data-en="Get in Touch">Nous Contacter</div><h1 class="T" data-fr="Planifier Votre Exp&eacute;rience" data-en="Plan Your Experience">Planifier Votre Exp&eacute;rience</h1></div>
+</section>
+
+<section class="sec">
+  <div class="ctlay">
+    <div class="rv fx">
+      <div class="lbl" style="margin-bottom:28px" data-fr="Informations" data-en="Information">Informations</div>
+      <div class="cit"><div class="cico">&#8853;</div><div><div class="c-lb" data-fr="Adresse" data-en="Address">Adresse</div><div class="c-v">Rue Jean-Jacques Rousseau<br>Paris 75001, France</div></div></div>
+      <div class="cit"><div class="cico">&#9993;</div><div><div class="c-lb">Email</div><div class="c-v"><a href="mailto:chefwii@laguestation.com">chefwii@laguestation.com</a></div></div></div>
+      <div class="cit"><div class="cico">&#9990;</div><div><div class="c-lb">Paris</div><div class="c-v"><a href="tel:+33745496646">+33 7 45 49 6646</a></div></div></div>
+      <div class="cit"><div class="cico">&#9990;</div><div><div class="c-lb">Dubai</div><div class="c-v"><a href="tel:+971529185256">+971 52 918 5256</a></div></div></div>
+      <div class="cit"><div class="cico">&#9672;</div><div><div class="c-lb">Instagram</div><div class="c-v"><a href="https://instagram.com/guestation" target="_blank">@guestation</a></div></div></div>
+      <div class="cit"><div class="cico">&#9673;</div><div><div class="c-lb">Website</div><div class="c-v"><a href="https://www.laguestation.com" target="_blank">www.laguestation.com</a></div></div></div>
+      <div style="margin-top:36px;padding-top:36px;border-top:1px solid var(--goldl);">
+        <div class="lbl" style="margin-bottom:12px" data-fr="Villes" data-en="Cities">Villes</div>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;">
+          <span style="font-size:.65rem;color:var(--gold);letter-spacing:.15em;">Paris</span><span style="color:var(--cd);">·</span>
+          <span style="font-size:.65rem;color:var(--gold);letter-spacing:.15em;">Cannes</span><span style="color:var(--cd);">·</span>
+          <span style="font-size:.65rem;color:var(--gold);letter-spacing:.15em;">Bordeaux</span><span style="color:var(--cd);">·</span>
+          <span style="font-size:.65rem;color:var(--gold);letter-spacing:.15em;">Dubai</span>
+        </div>
       </div>
+      <div class="cphotos"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo34.jpg?v=1775154813" alt="La Guestation" loading="lazy"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo20.jpg?v=1775154809" alt="La Guestation" loading="lazy"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo44.jpg?v=1775154811" alt="La Guestation" loading="lazy"><img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo46.jpg?v=1775154807" alt="La Guestation" loading="lazy">      </div>
     </div>
-    <div class="rv-r">
-      <div class="form-box">
-        <h3>Demande de Réservation</h3>
-        <div class="fd"><label>Nom complet</label><input type="text" placeholder="Votre nom"></div>
-        <div class="frow">
-          <div class="fd"><label>Email</label><input type="email" placeholder="votre@email.com"></div>
-          <div class="fd"><label>Téléphone</label><input type="tel" placeholder="+33..."></div>
-        </div>
-        <div class="frow">
-          <div class="fd"><label>Destination</label><select><option>Paris</option><option>Dubai</option><option>Autre</option></select></div>
-          <div class="fd"><label>Nombre de convives</label><input type="number" placeholder="ex: 8" min="1" max="50"></div>
-        </div>
-        <div class="fd"><label>Service souhaité</label><select><option>Dîner Privé</option><option>Chef Privé à Domicile</option><option>Événement Corporate</option><option>Collaboration de Marque</option></select></div>
-        <div class="fd"><label>Date souhaitée</label><input type="date"></div>
-        <div class="fd"><label>Message</label><textarea rows="4" placeholder="Décrivez votre expérience idéale..."></textarea></div>
-        <button class="fsub" onclick="alert('Merci pour votre demande. Nous vous contacterons dans les 24h.')">Envoyer la demande</button>
+    <div class="rv fr">
+      <div class="lbl" style="margin-bottom:28px" data-fr="Votre Demande" data-en="Your Request">Votre Demande</div>
+      <div class="frow2">
+        <div class="fg"><label data-fr="Pr&eacute;nom &amp; Nom" data-en="Full Name">Pr&eacute;nom &amp; Nom</label><input type="text" placeholder="Jean Dupont"></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="jean@example.com"></div>
       </div>
+      <div class="fg"><label data-fr="Type d&apos;&Eacute;v&eacute;nement" data-en="Event Type">Type d&apos;&Eacute;v&eacute;nement</label>
+        <select>
+          <option>— S&eacute;lectionner —</option>
+          <option data-fr="D&icirc;ner Priv&eacute; Sur Mesure" data-en="Bespoke Private Dining">D&icirc;ner Priv&eacute; Sur Mesure</option>
+          <option data-fr="C&eacute;l&eacute;bration &amp; Corporate" data-en="Celebrations &amp; Corporate">C&eacute;l&eacute;bration &amp; Corporate</option>
+          <option data-fr="C&eacute;l&eacute;bration Romantique" data-en="Romantic Celebration">C&eacute;l&eacute;bration Romantique</option>
+          <option data-fr="Collaboration Luxe" data-en="Luxury Collaboration">Collaboration Luxe</option>
+          <option data-fr="Menu &amp; Accord Vins" data-en="Menu &amp; Wine Pairing">Menu &amp; Accord Vins</option>
+          <option data-fr="Autre" data-en="Other">Autre</option>
+        </select>
+      </div>
+      <div class="frow2">
+        <div class="fg"><label data-fr="Date Souhait&eacute;e" data-en="Preferred Date">Date Souhait&eacute;e</label><input type="date"></div>
+        <div class="fg"><label data-fr="Nombre d&apos;Invit&eacute;s" data-en="Number of Guests">Nombre d&apos;Invit&eacute;s</label><input type="number" placeholder="10"></div>
+      </div>
+      <div class="fg"><label data-fr="Votre Message" data-en="Your Message">Votre Message</label><textarea placeholder="D&eacute;crivez votre vision, lieu souhait&eacute;, occasion..."></textarea></div>
+      <button class="sbtn" onclick="sendForm()"><span data-fr="Envoyer ma Demande" data-en="Send my Request">Envoyer ma Demande</span></button>
     </div>
   </div>
 </section>
+
+<div style="height:420px;overflow:hidden;position:relative;">
+  <img src="https://cdn.shopify.com/s/files/1/0929/3194/8888/files/20241122_173855.jpg?v=1776883874" alt="La Guestation" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;">
+  <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,.82) 0%,transparent 55%);display:flex;align-items:center;padding:0 56px;">
+    <div>
+      <div class="lbl" data-fr="Pour Toute Demande" data-en="For Any Inquiry">Pour Toute Demande</div>
+      <h2 class="T" style="font-size:2.2rem;" data-fr="Nous sommes &agrave; votre service" data-en="We are at your service">Nous sommes &agrave; votre service</h2>
+    </div>
+  </div>
 </div>
 
-
-<!-- FOOTER -->
-<footer>
-  <div class="ft">
-    <div>
-      <div class="fb-logo">La <em>Guestation</em></div>
-      <span class="fb-sub">Gastronomie Privée</span>
-      <p class="fb-p">An intimate journey of Michelin-caliber indulgence — exclusive modern French culinary experiences in Paris & Dubai.</p>
-    </div>
-    <div class="fc"><h5>Navigation</h5><ul><li><a href="#" onclick="go('home')">Accueil</a></li><li><a href="#" onclick="go('histoire')">L'Histoire</a></li><li><a href="#" onclick="go('experience')">L'Expérience</a></li><li><a href="#" onclick="go('engagement')">Engagement</a></li><li><a href="#" onclick="go('galerie')">Galerie</a></li></ul></div>
-    <div class="fc"><h5>Services</h5><ul><li><a href="#">Dîner Privé</a></li><li><a href="#">Chef Privé</a></li><li><a href="#">Corporate</a></li><li><a href="#">Collaborations</a></li></ul></div>
-    <div class="fc"><h5>Contact</h5><ul><li><a href="#">Paris · 7ème arr.</a></li><li><a href="#">Dubai · Saisonnier</a></li><li><a href="https://www.instagram.com/guestation/" target="_blank">@guestation</a></li><li><a href="#" onclick="go('contact')">Réserver</a></li></ul></div>
-  </div>
-  <div class="fb-btm">
-    <span class="fb-copy">© 2025 <em>La Guestation</em>. Gastronomie Privée. Tous droits réservés.</span>
-    <div class="fb-locs"><span>Paris</span><span class="fb-sep">◆</span><span>Dubai</span></div>
-  </div>
-</footer>
+<div id="ig-contact"></div>
+<div id="ft-contact"></div>
+</div>
 
 <script>
-/* LOADER */
-window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hide'),1700));
+// ---- CDN IMAGES ARRAY ----
+const I = ['https://cdn.shopify.com/s/files/1/0929/3194/8888/files/DSC07364-Avec_accentuation-Bruit_a42d27bf-a1f9-43e5-9b5d-f06f6268e322.jpg?v=1776884492', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu7_6e6adafd-e665-4396-8188-725cc7bab6e7.jpg?v=1776884434', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu5_8ef312dd-d294-4130-8e5b-dfc3444678f1.jpg?v=1776884433', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu3_6458137c-062b-425c-87a0-f303440d8016.jpg?v=1776884433', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/photo_cordon_blu8_8cd56bd5-d93a-422a-a320-b0a09d239195.jpg?v=1776884433', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81061.jpg?v=1776884401', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81148.jpg?v=1776884402', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81560.jpg?v=1776884400', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81121.jpg?v=1776884400', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81298.jpg?v=1776884399', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81269.jpg?v=1776884399', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81280.jpg?v=1776884399', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ80940.jpg?v=1776884399', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81028.jpg?v=1776884396', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/PJ81436.jpg?v=1776884390', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/20241122_173846.jpg?v=1776883874', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/20241122_173855.jpg?v=1776883874', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo26.jpg?v=1775154816', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo49.jpg?v=1775154816', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo39.jpg?v=1775154816', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo53.jpg?v=1775154819', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo45.jpg?v=1775154816', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo52.jpg?v=1775154816', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo31.jpg?v=1775154817', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo24.jpg?v=1775154818', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo40.jpg?v=1775154815', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo21.jpg?v=1775154814', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo25.jpg?v=1775154814', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo36.jpg?v=1775154815', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo48.jpg?v=1775154814', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo34.jpg?v=1775154813', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo20.jpg?v=1775154809', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo44.jpg?v=1775154811', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo46.jpg?v=1775154807', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo28.jpg?v=1775154806', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo22.jpg?v=1775154802', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo56.jpg?v=1775154804', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo6.jpg?v=1775154802', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo4.jpg?v=1775154795', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo9.jpg?v=1775154787', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo37.jpg?v=1775154782', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo3.jpg?v=1775154768', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/Photo16.jpg?v=1775154768', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/67PHOTO_LA_LIST.jpg?v=1776885704', 'https://cdn.shopify.com/s/files/1/0929/3194/8888/files/117PHOTO_LA_LIST.jpg?v=1776885705'];
+const V = ['https://cdn.shopify.com/videos/c/o/v/ab71c775863448788589ebafaf98742d.mp4', 'https://cdn.shopify.com/videos/c/o/v/9195b0d3c5a743a684ad5505d3107d90.mp4', 'https://cdn.shopify.com/videos/c/o/v/7b35461aa0d84ac298cd1b96ef04d30a.mp4', 'https://cdn.shopify.com/videos/c/o/v/114d13a100c94656bb46b51ecaa4f6dd.mp4', 'https://cdn.shopify.com/videos/c/o/v/b544953adc444ac7a480afa8a8cdeb79.mp4', 'https://cdn.shopify.com/videos/c/o/v/fe8f9c138d3c48c088ca4ddf3fb50a99.mp4'];
 
-/* CURSOR */
-const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+// PARTICLES
+(function(){
+  const p=document.getElementById('particles');
+  for(let i=0;i<22;i++){
+    const d=document.createElement('div');
+    d.className='particle';
+    d.style.cssText=`left:${Math.random()*100}%;width:${Math.random()*2+1}px;height:${Math.random()*2+1}px;animation-duration:${8+Math.random()*20}s;animation-delay:${Math.random()*15}s;`;
+    p.appendChild(d);
+  }
+})();
+
+// CURSOR
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
 let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
-(function a(){cur.style.left=mx+'px';cur.style.top=my+'px';rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a)})();
-document.querySelectorAll('a,button,input,select,textarea,.mc,.sc,.ec').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='64px';ring.style.height='64px'});
-  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='40px';ring.style.height='40px'});
-});
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(a);})();
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,[onclick]'))document.body.classList.add('hovering');});
+document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,[onclick]'))document.body.classList.remove('hovering');});
 
-/* NAV SCROLL */
-window.addEventListener('scroll',()=>document.getElementById('nb').classList.toggle('sc',window.scrollY>60));
+// LOADER
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('out'),2500);});
 
-/* MOBILE MENU */
-function tm(){document.getElementById('mm').classList.toggle('open');document.getElementById('bg').classList.toggle('open')}
+// NAV
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>50));
+function toggleMob(){document.getElementById('nmob').classList.toggle('open');}
 
-/* PAGE NAV */
-function go(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById('page-'+id).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-  setTimeout(obs,120);
+// LANG
+let lang='fr';
+function setLang(l){lang=l;document.querySelectorAll('.lb').forEach(b=>b.classList.toggle('act',b.textContent.toLowerCase()===l));document.querySelectorAll('[data-'+l+']').forEach(el=>{const v=el.getAttribute('data-'+l);if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')el.placeholder=v;else el.innerHTML=v;});}
+
+// PAGE NAV
+let cp='home';
+function go(pg){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('act'));
+  document.getElementById('page-'+pg).classList.add('act');
+  document.querySelectorAll('.nlinks a').forEach(a=>a.classList.remove('act'));
+  const n=document.getElementById('n-'+pg);if(n)n.classList.add('act');
+  scrollTo({top:0,behavior:'smooth'});
+  cp=pg;
+  setTimeout(()=>{initRV();bgzm();countAnim();},80);
 }
 
-/* SCROLL REVEAL */
-function obs(){
-  const o=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}});
-  },{threshold:.08});
-  document.querySelectorAll('.rv,.rv-l,.rv-r,.stg').forEach(el=>{if(!el.classList.contains('in'))o.observe(el)});
+// SCROLL REVEAL
+function initRV(){
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');});},{threshold:.1});
+  document.querySelectorAll('#page-'+cp+' .rv').forEach(el=>{el.classList.remove('vis');obs.observe(el);});
 }
-obs();
+
+// BG ZOOM
+function bgzm(){
+  document.querySelectorAll('#page-'+cp+' .ph-bg').forEach(bg=>{bg.classList.remove('zm');setTimeout(()=>bg.classList.add('zm'),60);});
+}
+
+// COUNT ANIMATION
+function countAnim(){
+  document.querySelectorAll('#page-'+cp+' .stat-n[data-count]').forEach(el=>{
+    const target=parseInt(el.dataset.count),suf=el.dataset.count.includes('+') ?'+':'';
+    let n=0;const step=target/60;
+    const t=setInterval(()=>{n=Math.min(n+step,target);el.textContent=Math.floor(n)+(target>=100?'+':'');if(n>=target)clearInterval(t);},20);
+  });
+}
+
+// FORM
+function sendForm(){
+  const n=document.querySelector('#page-contact input[type=text]').value;
+  const e=document.querySelector('#page-contact input[type=email]').value;
+  const m=document.querySelector('#page-contact textarea').value;
+  if(!n||!e){alert('Veuillez remplir votre nom et email.');return;}
+  location.href='mailto:chefwii@laguestation.com?subject=Demande - '+encodeURIComponent(n)+'&body='+encodeURIComponent('Nom: '+n+'\nEmail: '+e+'\n\n'+m);
+}
+
+// FOOTER + IG BUILDER
+function mkFooter(id){
+  document.getElementById(id).innerHTML=`<footer><div class="fl"><em>LA</em> guestation</div><div class="ft">Curator of Bespoke Culinary Experiences &amp; Gastronomy Expert</div><ul class="flinks"><li><a href="#" onclick="go('home');return false;">Accueil</a></li><li><a href="#" onclick="go('histoire');return false;">Notre Histoire</a></li><li><a href="#" onclick="go('services');return false;">Services</a></li><li><a href="#" onclick="go('experiences');return false;">Exp&#233;riences</a></li><li><a href="#" onclick="go('galerie');return false;">Galerie</a></li><li><a href="#" onclick="go('contact');return false;">Contact</a></li></ul><div class="fdiv"></div><a href="https://instagram.com/guestation" target="_blank" class="fig">&#8599; @guestation</a><div class="fcp">&copy; 2026 La Guestation &mdash; Paris &middot; Cannes &middot; Bordeaux &middot; Dubai</div></footer>`;
+}
+
+// INSTAGRAM CAROUSEL — auto-scroll infinite with all images+videos
+// Shows last 8 posts from the Shopify CDN (simulates latest Instagram posts)
+// In production, replace with Instagram Basic Display API
+const IG_POSTS = [
+  {src:I[5],type:'img'},{src:I[6],type:'img'},{src:I[7],type:'img'},{src:I[8],type:'img'},
+  {src:I[9],type:'img'},{src:I[10],type:'img'},{src:I[11],type:'img'},{src:I[12],type:'img'},
+  {src:I[13],type:'img'},{src:I[14],type:'img'},{src:I[15],type:'img'},{src:I[16],type:'img'},
+  {src:V[0],type:'vid'},{src:V[1],type:'vid'},{src:V[2],type:'vid'},
+  {src:I[43],type:'img'},{src:I[44],type:'img'},{src:I[17],type:'img'},
+  {src:I[18],type:'img'},{src:I[19],type:'img'},{src:I[20],type:'img'},
+];
+// Duplicate for infinite scroll
+const allIg=[...IG_POSTS,...IG_POSTS];
+
+function buildIG(containerId){
+  const container=document.getElementById(containerId);
+  if(!container)return;
+  container.innerHTML=`
+    <div class="ig-section">
+      <div class="ig-head">
+        <div class="lbl" data-fr="Derni&egrave;res Publications" data-en="Latest Posts">Derni&egrave;res Publications</div>
+        <h2 class="T" style="font-size:1.8rem">@guestation</h2>
+        <p style="margin-top:10px;font-size:.72rem;letter-spacing:.15em;color:var(--cd)"><a href="https://instagram.com/guestation" target="_blank" style="color:var(--gold);text-decoration:none;cursor:none;">Voir sur Instagram &#8599;</a></p>
+      </div>
+      <div class="ig-track-wrap">
+        <div class="ig-track" id="igt-${containerId}"></div>
+      </div>
+    </div>`;
+  const track=document.getElementById('igt-'+containerId);
+  allIg.forEach(p=>{
+    const card=document.createElement('div');
+    card.className='ig-card';
+    card.innerHTML=p.type==='vid'
+      ?`<video autoplay muted loop playsinline src="${p.src}"></video><div class="ig-card-ov"><a href="https://instagram.com/guestation" target="_blank" class="ig-card-ico" style="cursor:none;">&#9654;</a></div>`
+      :`<img src="${p.src}" alt="La Guestation" loading="lazy"><div class="ig-card-ov"><a href="https://instagram.com/guestation" target="_blank" class="ig-card-ico" style="cursor:none;">&#9829;</a></div>`;
+    track.appendChild(card);
+  });
+}
+
+// EXP MASONRY BUILDER
+function exi(src,ttl,sub,cls='',isVid=false){
+  const media=isVid?`<video autoplay muted loop playsinline src="${src}"></video>`:`<img src="${src}" alt="${ttl}" loading="lazy">`;
+  return`<div class="exi ${cls}">${media}<div class="exi-ov"><div class="exi-ttl">${ttl}</div>${sub?`<div class="exi-sub">${sub}</div>`:''}</div></div>`;
+}
+
+// GAL GRID BUILDER
+function gi(src,cls='g1',isVid=false){
+  const m=isVid?`<video autoplay muted loop playsinline src="${src}"></video>`:`<img src="${src}" alt="La Guestation" loading="lazy">`;
+  return`<div class="gi ${cls}">${m}</div>`;
+}
+
+// HISTOIRE MOSAIC
+function buildHistMosaic(){
+  const m=document.getElementById('hist-mosaic');
+  if(!m)return;
+  const items=[
+    {s:I[5],c:'mw'},{s:I[6],c:'m1'},{s:I[7],c:'m1'},
+    {s:I[8],c:'m1'},{s:I[9],c:'m1'},{s:I[10],c:'mw'},
+    {s:I[11],c:'m1'},{s:I[12],c:'m1'}
+  ];
+  m.innerHTML=items.map(x=>`<div class="mos-item ${x.c}"><img src="${x.s}" alt="La Guestation" loading="lazy"></div>`).join('');
+}
+
+// HIST PAGE BG
+document.getElementById('pbg-h').style.backgroundImage=`url('${I[1]}')`;
+
+// EXP AWARDS
+document.getElementById('exp-awards').innerHTML=
+  exi(I[13],'Salle de r&eacute;ception','InterContinental Paris Le Grand','tall')+
+  exi(I[14],'Chef Wii en service','Hospitality Awards','') +
+  exi(I[5],'Can ap&eacute;s signature','Wagyu &amp; Caviar Sturia','') +
+  exi(I[6],'Saint-Jacques &amp; caviar','Amuse-bouche','') +
+  exi(I[7],'Dressage en s&eacute;rie','','') +
+  exi(I[8],'Moment de partage','','') +
+  exi(I[9],'La salle comble &mdash; 200+ invit&eacute;s','','wide2');
+
+// EXP OTHER
+document.getElementById('exp-other').innerHTML=
+  exi(I[17],'Paris Fashion Week','D&icirc;ner priv&eacute; exclusif','tall')+
+  exi(I[18],'Demande en Mariage','Vue Tour Eiffel','')+
+  exi(I[19],'Ch&acirc;teaux &amp; Manoirs','France','')+
+  exi(I[20],'Sony Entertainment','Productions Company','')+
+  exi(I[43],'La Liste','World&apos;s Best Restaurant Selection','')+
+  exi(I[44],'La Liste','Gala','')+
+  exi(I[21],'Grandiose Paris &times; Sturia','Collaboration Premium','tall')+
+  exi(V[4],'Chef Wii &mdash; En action','La Guestation','',true);
+
+// TESTI
+const T=[
+  ['Rik &amp; Jade','','&ldquo;Exp&eacute;rience exceptionnelle. Chef tr&egrave;s professionnel. Le caviar &eacute;tait sublime, les Saint-Jacques parfaites et le wagyu absolument incroyable.&rdquo;'],
+  ['Andrea Kindongo','','&ldquo;Plats excellents avec une pr&eacute;sentation magnifique. Un moment gastronomique de tr&egrave;s haut niveau.&rdquo;'],
+  ['&Eacute;lodie Cylandrie','','&ldquo;This was more than just a dinner, it became a memory we will cherish for the rest of our lives. He truly went above and beyond.&rdquo;'],
+  ['Benoit Racle','Luxury Hospitality Executive','&ldquo;Chef Wii delivers more than a meal. He orchestrates private dinners with flawless execution &mdash; precision, elegance, and a deep understanding of refined hospitality.&rdquo;'],
+  ['Jonathan Vettor','Celebrity Fashion Creator | Paris','&ldquo;Chef Wii always delivers stunning private dinner experiences &mdash; elegant, immersive, and unforgettable. Exclusive and deeply personal.&rdquo;'],
+  ['Michael 5','Renowned Fashion Designer | Dubai','&ldquo;The dining experience is couture on a plate! Every detail reflects artistry at the highest level. Chef Wii curates a menu perfect for those who expect nothing but the finest.&rdquo;'],
+  ['Bruno Courtain','Conseiller &Eacute;ditorial, Hospitality ON | Paris','&ldquo;I had an exceptional experience at the 25th Hospitality Awards Night. Chef Wii&apos;s ability to cater to such a significant milestone for corporate leaders is truly remarkable.&rdquo;'],
+  ['Jenaldine Opinion','Anaplan Architect | Paris','&ldquo;Whether it&apos;s corporate hosting or intimate dining, Chef Wii delivers excellence with ease. The evening was seamless, refined, and truly memorable.&rdquo;'],
+  ['Client Anonyme','Paris','&ldquo;Une surprise organis&eacute;e pour mon mari, une totale r&eacute;ussite gr&acirc;ce au Chef Wii &mdash; professionnalisme, discr&eacute;tion, raffinement irr&eacute;prochable.&rdquo;'],
+];
+document.getElementById('tg').innerHTML=T.map(([n,r,q])=>`<div class="testi rv"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-q">${q}</p><div class="testi-n">${n}</div>${r?`<div class="testi-r">${r}</div>`:''}</div>`).join('');
+
+// GALERIE CDN — all 45 CDN images + videos
+const galSrcs=[
+  {s:I[0],c:'g1'},{s:I[1],c:'g2'},{s:I[2],c:'g1'},{s:I[3],c:'g1 gw'},
+  {s:I[4],c:'g2'},{s:I[5],c:'g1'},{s:I[6],c:'g2'},{s:I[7],c:'g1'},
+  {s:I[8],c:'g3 gw'},{s:I[9],c:'g1'},{s:I[10],c:'g2'},{s:I[11],c:'g1'},
+  {s:I[12],c:'g1'},{s:I[13],c:'g3 gw'},{s:I[14],c:'g1'},{s:I[15],c:'g2'},
+  {s:I[16],c:'g1'},{s:I[17],c:'g1'},{s:I[18],c:'g2'},{s:I[19],c:'g1 gw'},
+  {s:I[20],c:'g1'},{s:I[21],c:'g2'},{s:I[22],c:'g1'},{s:I[23],c:'g1'},
+  {s:I[24],c:'g3 gw'},{s:I[25],c:'g1'},{s:I[26],c:'g2'},{s:I[27],c:'g1'},
+  {s:I[28],c:'g1'},{s:I[29],c:'g2'},{s:I[30],c:'g3 gw'},{s:I[31],c:'g1'},
+  {s:I[32],c:'g1'},{s:I[33],c:'g2'},{s:I[34],c:'g1'},{s:I[35],c:'g1 gw'},
+  {s:I[36],c:'g2'},{s:I[37],c:'g1'},{s:I[38],c:'g2'},{s:I[39],c:'g1'},
+  {s:I[40],c:'g1'},{s:I[41],c:'g2'},{s:I[42],c:'g1'},{s:I[43],c:'g3 gw'},
+  {s:I[44],c:'g2'},
+];
+document.getElementById('gal-cdn').innerHTML=galSrcs.map(x=>gi(x.s,x.c)).join('')+
+  [V[0],V[1],V[2],V[3],V[4],V[5]].map(v=>`<div class="gi g1"><video autoplay muted loop playsinline src="${v}"></video></div>`).join('');
+
+// BUILD IG CAROUSELS
+['ig-home','ig-histoire','ig-services','ig-exp','ig-gal','ig-contact'].forEach(buildIG);
+
+// BUILD FOOTERS
+['ft-home','ft-histoire','ft-services','ft-experiences','ft-galerie','ft-contact'].forEach(mkFooter);
+
+// INIT
+setTimeout(()=>{initRV();bgzm();countAnim();buildHistMosaic();},2600);
 </script>
 </body>
 </html>
